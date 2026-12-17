@@ -728,16 +728,16 @@ const LORE={shieldman:'Büyük kalkanı ok ve balistayı büyük ölçüde durdu
  ghost:'Ok, taş ve kılıç içinden geçer, yarım hasar verir. Dikene basmaz. Büyü ve çan ona tam işler.',reis:'Canı yarıya inince öfkelenir ve hızlanır.',drake:'Uçar, mancınık ve diken işlemez. Ateş püskürterek kuleleri bir süre susturur. Kapıya varırsa 15 can götürür.',buzdev:'Buzdan etkilenmez, yakınındaki kuleleri dondurur.',lich:'Yerden iskelet çağırır. Çan ona iki kat vurur.'};
 Object.assign(EN.goblin,{atk:6});Object.assign(EN.wolf,{atk:5});Object.assign(EN.orc,{atk:12});Object.assign(EN.skel,{atk:8});Object.assign(EN.troll,{atk:34});
 /* kışla askerleri */
-const solSt=t=>{const m=t.lv-1,q=1+.12*U('sol'),b=brOf(t),M=b?b.m:{};return{n:(t.lv===1?2:3)+(M.sn||0),hp:Math.round(80*Math.pow(1.55,m)*q*(M.shp||1)),dmg:9*Math.pow(1.55,m)*q,armor:m*1.5+(M.sarm||0),rate:.8,resp:9-m}};
+const solSt=t=>{const m=t.lv-1,q=1+.15*U('sol'),b=brOf(t),M=b?b.m:{};return{n:(t.lv===1?2:3)+(M.sn||0),hp:Math.round(80*Math.pow(1.55,m)*q*(M.shp||1)),dmg:9*Math.pow(1.55,m)*q,armor:m*1.5+(M.sarm||0),rate:.8,resp:9-m}};
 
 function stats(t){const s=stats0(t),b=brOf(t);if(t.t==='arrow'&&S&&S.daily&&S.daily.arrowDmg)s.dmg*=S.daily.arrowDmg;if(!b)return s;const M=b.m;s.dmg*=M.dmg||1;s.range*=M.range||1;s.rate*=M.rate||1;if(s.splash)s.splash*=M.splash||1;if(s.slow)s.slow=Math.min(.8,s.slow+(M.slowAdd||0));if(s.chain)s.chain+=M.chain||0;Object.assign(s,{dbl:M.dbl,burn:M.burn,half:M.half,stun:M.stun,bslow:M.bslow});return s}
-function stats0(t){const b=TW[t.t],m=t.lv-1;return{range:b.range*(1+.12*m)*(1+.04*U('range')),rate:b.rate*Math.pow(.88,m),dmg:b.dmg*Math.pow(1.55,m)*(1+.06*U('dmg')),splash:b.splash?b.splash*(1+.1*m):0,slow:b.slow?Math.min(.7,b.slow+.08*m):0,chain:b.chain?b.chain+m:0}}
+function stats0(t){const b=TW[t.t],m=t.lv-1;return{range:b.range*(1+.12*m)*(1+.05*U('range')),rate:b.rate*Math.pow(.88,m),dmg:b.dmg*Math.pow(1.55,m)*(1+.1*U('dmg')),splash:b.splash?b.splash*(1+.1*m):0,slow:b.slow?Math.min(.7,b.slow+.08*m):0,chain:b.chain?b.chain+m:0}}
 const upCost=t=>Math.round(TW[t.t].cost*(.75+.35*(t.lv-1)));
 const sellVal=t=>Math.round(t.inv*(t.bp<1?1:.7+.1*rkP(5)));
 const hpMul=w=>1+(w-1)*.2+(w-1)**2*.011;
 const diffMul=()=>S&&S.hero?1.45:S&&S.daily?S.daily.hp||1:1;
-const goldMul=()=>(1+.06*U('loot'))*(S&&S.daily&&S.daily.loot||1);
-const maxLives=()=>S&&S.hero?10:20+2*U('lives');
+const goldMul=()=>(1+.08*U('loot'))*(S&&S.daily&&S.daily.loot||1);
+const maxLives=()=>S&&S.hero?10:20+3*U('lives')+2*rkP(6);
 
 const THEMES={
  dusk:{sky:['#26234a','#3a3463','#57467a','#84567f','#b86a78','#e08f72','#f2b47e'],mt:['#4b3f6b','#5d4f80','#e0d6ee'],fo:['#2c3b3e','#34484a'],cl:['#f7d9c0','#e9b8a0'],
@@ -763,18 +763,18 @@ const MAPS=[
   lines:['Mağaradan sesler geliyor. Yolun iki yanındaki taş yerlere kule dik.','Kuleleri köylüler kurar, biraz zaman alır. Erken davran.','Haritayı parmağınla kaydırabilirsin, yol uzun.'],
   paths:[[[-.6,1.6],[1.6,1.7],[3.6,2.3],[5.4,3.5],[6.6,5.1],[8,6.6],[10,7.4],[12,7],[13.4,5.6],[14.8,4.3],[16.6,3.9],[18.3,4.6],[19.6,5.5],[21,5.6]]],
   holes:[],graves:[[16,1],[17,1],[18,1],[17,0],[19,1],[16,0]],houses:4},
- {id:'gecit',name:'Donmuş Geçit',teaser:'Kurt sürüleri iki geçitten iniyor.',theme:'snow',ord:2,cols:26,rows:12,waves:15,gold:260,off:3,style:'wolf',seed:21,
+ {id:'gecit',hpk:1.25,name:'Donmuş Geçit',teaser:'Kurt sürüleri iki geçitten iniyor.',theme:'snow',ord:2,cols:26,rows:12,waves:15,gold:260,off:3,style:'wolf',seed:21,
   story:'Kış erken geldi. Kurt sürüleri kuzeydeki iki ayrı geçitten aşağı iniyor, aralarında ork savaş beyleri de var. İki yol köprünün önünde birleşiyor; savunmayı orada yoğunlaştır.',
   lines:['İki geçitten birden geliyorlar. Yolların birleştiği yer kilit nokta.','Büyücülerimiz bu sefere katıldı. Yıldırım zırh dinlemez.'],
   paths:[[[-.6,1.4],[2,1.6],[4.5,2.2],[7,3],[9.5,4.6],[11.5,5.8],[13.5,6.2],[15.5,6],[17.5,5],[19.5,4.4],[21.5,5],[23.2,6],[25,6]],
          [[-.6,10.4],[2,10.2],[4.6,9.4],[7,8.6],[9.6,7.4],[11.6,6.5],[13.5,6.2],[15.5,6],[17.5,5],[19.5,4.4],[21.5,5],[23.2,6],[25,6]]],
   holes:[[0,.8,10]],graves:[],houses:4},
- {id:'bataklik',name:'Lanetli Bataklık',teaser:'Ölüler mezarlarından kalkıyor.',theme:'moor',ord:3,cols:30,rows:13,waves:18,gold:320,off:6,style:'undead',seed:5,
+ {id:'bataklik',hpk:1.2,name:'Lanetli Bataklık',teaser:'Ölüler mezarlarından kalkıyor.',theme:'moor',ord:3,cols:30,rows:13,waves:18,gold:320,off:6,style:'undead',seed:5,
   story:'Bataklığın ortasındaki eski mezarlıkta biri ölüleri uyandırdı. Toprak her gece biraz daha yarılıyor, iskeletler çukurlardan çıkıyor. Bu kale düşerse ardında savunacak yer kalmıyor.',
   lines:['Toprak her an yarılabilir. Çukurların yakınına kule koy.','Rahipler kutsal çanı getirdi. Ölülere karşı en iyi silahımız o.'],
   paths:[[[-.6,2],[2,2],[4,2.6],[6,4],[6.8,6],[6.6,8.2],[7.6,10],[9.6,10.8],[12,10.4],[13.6,8.8],[14.2,6.6],[15,4.4],[16.6,2.8],[18.8,2.4],[21,3.2],[22.4,5],[23.6,6.6],[25.6,7.2],[29,7]]],
   holes:[[0,.22,2],[0,.48,6],[0,.68,10],[0,.86,14]],graves:[[10,5],[11,5],[10,6],[11,7],[18,5],[19,5],[19,6],[20,6],[3,7],[2,8]],houses:3},
- {id:'kul',name:'Kül Vadisi',teaser:'Volkanın ağzında bir ejder uyandı.',theme:'ash',ord:4,cols:32,rows:14,waves:20,gold:450,off:4,style:'mix',seed:13,
+ {id:'kul',hpk:1.25,name:'Kül Vadisi',teaser:'Volkanın ağzında bir ejder uyandı.',theme:'ash',ord:4,cols:32,rows:14,waves:20,gold:450,off:4,style:'mix',seed:13,
   story:'Bütün bu karanlığın kaynağını bulduk. Kül Vadisi\'ndeki volkanın ağzında eski bir ejder uyanmış, goblinler de ölüler de onun külünden güç alıyor. Vadinin iki geçidi kalemizde birleşiyor. Burayı tutarsak sefer biter.',
   lines:['İki geçitten de gelecekler, toprak da yarılacak. Kuleleri yolların birleştiği yere yığ.','Lav gölü kenarında kule yeri az. Her yeri iyi kullan.','Ejder uçarak gelir. Okçu ve büyücüleri hazır tut.'],
   paths:[[[-.6,2],[2.5,2.2],[5,3.2],[7,5],[8.5,7.2],[10.5,8.2],[13,7.6],[15,6],[17,4.4],[19.5,4],[22,5],[24,6.8],[26.5,7.4],[29,7.2],[31,7.2]],
@@ -785,18 +785,18 @@ const MAPS=[
   lines:['Yol tepeyi dolanıyor. Kıvrımların ortasına koyduğun kule iki tarafı da vurur.','Kurtlar hızlı gelir, buz kulesi onları yavaşlatır.'],
   paths:[[[-.6,8.6],[2,8.4],[4,7.4],[5.2,5.6],[5,3.6],[6.2,2],[8.4,1.6],[10.4,2.4],[11.4,4.2],[11.6,6.4],[12.6,8.4],[14.6,9.2],[16.8,8.6],[18.2,6.8],[19.4,5.2],[21,4.8],[23,4.8]]],
   holes:[[0,.62,9]],graves:[],houses:4},
- {id:'buzgol',name:'Karlı Orman',teaser:'Sürüler ormanın iki yanından iniyor.',theme:'snow',ord:2.5,cols:26,rows:12,waves:14,gold:270,off:5,style:'wolf',seed:44,
+ {id:'buzgol',hpk:1.2,name:'Karlı Orman',teaser:'Sürüler ormanın iki yanından iniyor.',theme:'snow',ord:2.5,cols:26,rows:12,waves:14,gold:270,off:5,style:'wolf',seed:44,
   story:'Geçidi tuttuk ama sürüler çam ormanının içinden dolanmaya başladı. Biri kuzeyden, biri güneyden geliyor. İki yol ormanın doğusunda birleşip kaleye uzanıyor.',
   lines:['İki yandan geliyorlar. Birleşme noktasından önce ikisini de inceltmeye bak.','Buz devinin ayak sesleri ormanı titretiyor. Son dalgaya güçlü gir.'],
   paths:[[[-.6,2.4],[2.4,2.2],[5,2.8],[7.6,2.4],[10.2,2],[12.6,2.8],[14.4,4.4],[16,6.2],[18.4,6.8],[21,6.4],[23,6],[25,6]],
          [[-.6,9.8],[2.6,10],[5.2,9.4],[7.8,10],[10.4,10.2],[12.6,9.4],[14.4,7.8],[16,6.2],[18.4,6.8],[21,6.4],[23,6],[25,6]]],
   holes:[],graves:[],houses:3},
- {id:'kilise',name:'Yıkık Manastır',teaser:'Manastırın mahzenleri açıldı.',theme:'moor',ord:3.5,cols:28,rows:12,waves:16,gold:330,off:7,style:'undead',seed:58,
+ {id:'kilise',hpk:1.2,name:'Yıkık Manastır',teaser:'Manastırın mahzenleri açıldı.',theme:'moor',ord:3.5,cols:28,rows:12,waves:16,gold:330,off:7,style:'undead',seed:58,
   story:'Bataklığı temizledik ama ölüler durmadı. İzleri tepedeki yıkık manastıra çıkıyor. Mahzenlerin kapısı açık, yol manastırın etrafından kıvrılarak bize iniyor.',
   lines:['Mahzenler üç yerden açılacak. Çukurlara yakın kule yerlerini boş bırakma.','Hayaletlere ok yarım işler. Büyücü kulesi ve çan sesi daha etkili.'],
   paths:[[[-.6,6],[2.4,6.2],[4.6,5],[6,3.2],[8,2],[10.6,2.2],[12.4,3.6],[13,5.8],[12.2,8],[12.8,10],[15,10.8],[17.6,10.2],[19,8.4],[19.6,6.2],[21,4.4],[23.2,4],[25.4,5],[27,5.4]]],
   holes:[[0,.3,3],[0,.55,7],[0,.8,11]],graves:[[8,4],[9,4],[9,5],[16,7],[17,7],[16,8],[22,7],[23,7]],houses:3},
- {id:'lav',name:'Lav Kıyısı',teaser:'Ejderin ordusu lav gölünü aşıyor.',theme:'ash',ord:3.8,cols:30,rows:13,waves:18,gold:420,off:6,style:'mix',seed:71,
+ {id:'lav',hpk:1.1,name:'Lav Kıyısı',teaser:'Ejderin ordusu lav gölünü aşıyor.',theme:'ash',ord:3.8,cols:30,rows:13,waves:18,gold:420,off:6,style:'mix',seed:71,
   story:'Kül Vadisi\'ne girmeden önce lav gölünün kıyısındaki eski kaleyi tutmamız gerek. Ejderin ordusu gölün iki yanından geliyor. Burası düşerse vadiye giden yol kapanır.',
   lines:['İki yol gölün doğusunda birleşiyor. Asıl savunmayı orada kur.','Golemler yıldırıma bağışık. Gülle ve balista onları daha çabuk indirir.'],
   paths:[[[-.6,3],[2.6,3.2],[5.4,4.4],[7.6,6.2],[10,6.8],[12.6,6],[15,5],[17.4,5.6],[19.6,7],[22,7.6],[24.6,7],[27,6.6],[29,6.6]],
@@ -1051,13 +1051,13 @@ const cam={x:0,y:0,vx:0,vy:0,tw:null};
 let prog={done:{},best:{},eq:[],seen:0,crowns:0,up:{},hero:{},adDay:'',adN:0,daily:'',seenEn:[],kills:0};try{Object.assign(prog,JSON.parse(localStorage.getItem('km-prog')||'{}'))}catch(e){}
 const saveProg=()=>{try{localStorage.setItem('km-prog',JSON.stringify(prog))}catch(e){}};
 const UPG=[
- {k:'dmg',n:'Keskin uçlar',d:'Bütün kulelerin hasarı +%6',max:5,c:[20,35,55,80,110],ic:'arrow'},
- {k:'range',n:'Gözcüler',d:'Kulelerin menzili +%4',max:3,c:[30,60,100],ic:'ballista'},
- {k:'lives',n:'Sağlam kapı',d:'Kale +2 canla başlar',max:3,c:[25,50,90],ic:'gate'},
- {k:'gold',n:'Savaş sandığı',d:'Başlangıç altını +30',max:4,c:[15,30,50,75],ic:'chest'},
- {k:'loot',n:'Ganimet',d:'Düşmanlardan +%6 altın',max:3,c:[30,60,100],ic:'coin'},
+ {k:'dmg',n:'Keskin uçlar',d:'Bütün kulelerin hasarı +%10',max:5,c:[20,35,55,80,110],ic:'arrow'},
+ {k:'range',n:'Gözcüler',d:'Kulelerin menzili +%5',max:3,c:[30,60,100],ic:'ballista'},
+ {k:'lives',n:'Sağlam kapı',d:'Kale +3 canla başlar',max:3,c:[25,50,90],ic:'gate'},
+ {k:'gold',n:'Savaş sandığı',d:'Başlangıç altını +40',max:4,c:[15,30,50,75],ic:'chest'},
+ {k:'loot',n:'Ganimet',d:'Düşmanlardan +%8 altın',max:3,c:[30,60,100],ic:'coin'},
  {k:'build',n:'Usta köylüler',d:'Köylüler %20 daha hızlı kurar',max:3,c:[20,40,70],ic:'vil'},
- {k:'sol',n:'Talimli askerler',d:'Kışla askerleri %12 daha güçlü',max:4,c:[20,40,65,95],ic:'sol'},
+ {k:'sol',n:'Talimli askerler',d:'Kışla askerleri %15 daha güçlü',max:4,c:[20,40,65,95],ic:'sol'},
  {k:'rain',n:'Okçu birliği',d:'Ok yağmuru 4 sn erken dolar, 4 ok fazla',max:3,c:[25,50,85],ic:'rain'}];
 const U=k=>(prog.up&&prog.up[k])||0;
 const buzz=ms=>{if(!muted&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
@@ -1127,7 +1127,7 @@ const BOSSOF={koy:'reis',gecit:'buzdev',bataklik:'lich',kul:'drake',deg:'reis',b
 const REG={dusk:'Sınır boyu',snow:'Kuzey dağları',moor:'Bataklık',ash:'Kül Vadisi'};const MORD=()=>MAPS.map((m,i)=>i).sort((a,b)=>(MAPS[a].ord??a)-(MAPS[b].ord??b));
 const nextIdx=i=>{const o=MORD(),k=o.indexOf(i);return k>=0&&k<o.length-1?o[k+1]:-1};
 const POS=i=>MORD().indexOf(i);const mapOpen=i=>{const o=MORD(),k=o.indexOf(i);return k<=0||!!prog.done[MAPS[o[k-1]].id]};
-function fresh(mi,hero,md){const dl=md&&md.daily||null,L=dl&&dl.lives?dl.lives:hero?10:20+2*U('lives')+2*rkP(6);return{map:mi,hero:hero?1:0,endless:md&&md.endless?1:0,daily:dl,wl:L,kills:0,built:0,t0:0,cont:0,maxL:L,gold:Math.round((MAPS[mi].gold+30*U('gold')+20*rkP(3))*(dl&&dl.gold||1)),lives:L,wave:0,towers:[],en:[],pr:[],fx:[],txt:[],bolts:[],wk:[],sol:[],rain:[],fire:[],queue:[],holes:W.holes.map(()=>0),spawnT:0,running:false,over:false,won:false,speed:1,paused:false,shake:0,abCd:0,aim:false,rfCd:0,aim2:false,said:{}}}
+function fresh(mi,hero,md){const dl=md&&md.daily||null,L=dl&&dl.lives?dl.lives:hero?10:20+3*U('lives')+2*rkP(6);return{map:mi,hero:hero?1:0,endless:md&&md.endless?1:0,daily:dl,wl:L,kills:0,built:0,t0:0,cont:0,maxL:L,gold:Math.round((MAPS[mi].gold+40*U('gold')+20*rkP(3))*(dl&&dl.gold||1)),lives:L,wave:0,towers:[],en:[],pr:[],fx:[],txt:[],bolts:[],wk:[],sol:[],rain:[],fire:[],queue:[],holes:W.holes.map(()=>0),spawnT:0,running:false,over:false,won:false,speed:1,paused:false,shake:0,abCd:0,aim:false,rfCd:0,aim2:false,said:{}}}
 function snapOf(){return{hero:S.hero,map:S.map,gold:S.gold,lives:S.lives,wave:S.wave,towers:S.towers.filter(t=>!t.temp).map(t=>({t:t.t,c:t.c,r:t.r,u:t.u,v:t.v,lv:t.lv,inv:t.inv,mode:t.mode,br:t.br||null}))}}
 function mkTower(t,c,r,lv=1,inv=TW[t].cost,mode='ilk',u,v){const o={t,c,r,u:u??c+.5,v:v??r+.5,lv,inv,mode,cd:0,kick:0,bp:1,job:null,trap:!!TW[t].trap};if(TW[t].bar){const b=W.barMap.get(key(c,r));Object.assign(o,{bar:1,ru:b.ru,rv:b.rv,rdu:b.du,rdv:b.dv,men:[]})}return o}
 function load(d){const mi=d&&d.map!=null&&MAPS[d.map]?d.map:0;setWorld(buildWorld(MAPS[mi]));S=fresh(mi,d&&d.hero,d);sel=spot=null;
@@ -1179,7 +1179,8 @@ function updBarracks(t,dt){const st=solSt(t);if(t.temp!=null){st.n=3;t.temp-=dt;
 
 /* --- oyun mantığı --- */
 function place(e){const P=W.paths[e.pi],p=posAt(P,e.d),l=e.lane*Math.min(1,(P.LEN-e.d)/1.6,e.d<1?e.d:1);e.u=p.u-p.dv*l;e.v=p.v+p.du*l;if(Math.abs(p.du)>.15)e.face=p.du>0?1:-1}
-function spawn(t,src,pi){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul();const open=S.holes.map((h,i)=>h>=1?i:-1).filter(i=>i>=0);
+const mapK=()=>S.daily?1:window.__HPK??W.m.hpk??1;
+function spawn(t,src,pi){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul()*mapK();const open=S.holes.map((h,i)=>h>=1?i:-1).filter(i=>i>=0);
  const hi=src&&open.length?open[Math.floor(Math.random()*open.length)]:-1,hole=hi>=0?W.holes[hi]:null;
  const e={t,pi:hole?hole.pi:Math.min(pi||0,W.paths.length-1),hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:hole?hole.d:0,lane:t==='troll'||d.boss?0:(Math.random()-.5)*.9,fly:!!d.fly,boss:!!d.boss,abT:3+Math.random()*2,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:hole?0:1,hole:hi};
  if(hole){e.lane*=.3;burst(hole.u,hole.v,1,'#6e4a2a',6);sfx('rise')}place(e);S.en.push(e);
@@ -1200,7 +1201,7 @@ function special(e,dt){const d=EN[e.t];if(!d.heal&&!d.boss&&!d.shield)return;e.a
  else if(e.t==='buzdev'){e.abT=7;let best=null,bd=3.2;for(const t of S.towers){if(t.trap||t.bar||t.bp<1)continue;const dd=Math.hypot(t.u-e.u,t.v-e.v);if(dd<bd){bd=dd;best=t}}if(best){best.frz=3.5;S.fx.push({ring:1,u:best.u,v:best.v,r:.8,life:.5,max:.5,col:'#bff0ff'});burst(best.u,best.v,10,'#dff8ff',12);sfx('frost')}}
  else if(e.t==='drake'){e.abT=5.5;let best=null,bd=3.4;for(const t of S.towers){if(t.trap||t.bar||t.bp<1||t.frz>0)continue;const dd=Math.hypot(t.u-e.u,t.v-e.v);if(dd<bd){bd=dd;best=t}}if(best){best.frz=3;best.burn=1;S.fire.push({su:e.u,sv:e.v,tu:best.u,tv:best.v,t:0});burst(best.u,best.v,14,'#ff7a1a',16);sfx('roar')}}
  else if(e.t==='lich'){e.abT=6;for(let i=0;i<2;i++){const s=spawn0('skel',e.pi,Math.max(0,e.d-.4-i*.5));s.rise=0;burst(s.u,s.v,1,'#6e4a2a',6)}sfx('rise')}}
-function spawn0(t,pi,dd){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul();const e={t,pi,hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:dd,lane:(Math.random()-.5)*.6,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:1,fly:!!d.fly,abT:3};place(e);S.en.push(e);return e}
+function spawn0(t,pi,dd){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul()*mapK();const e={t,pi,hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:dd,lane:(Math.random()-.5)*.6,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:1,fly:!!d.fly,abT:3};place(e);S.en.push(e);return e}
 const effSpd=e=>e.stunT>0?0:e.spd*(e.slowT>0?1-e.slowK:1);
 const resOf=(e,src)=>{const r=EN[e.t].res;return r&&r[src]!=null?r[src]:1};
 function damage(e,dmg,mode,src){if(e.dead)return;const mu=resOf(e,src);if(mu===0){if(!(e.imT>time)){e.imT=time+1.2;S.txt.push({u:e.u,v:e.v,h:(e.fly?24:16),s:'BAĞIŞIK',life:.8,col:'#bfc4d0'})}return}dmg*=mu;if(mu>1&&!(e.wkT>time)){e.wkT=time+1.5;S.txt.push({u:e.u,v:e.v,h:18,s:'ZAYIF!',life:.7,col:'#ffb04a'})}const arm=mode==='pierce'?0:mode==='half'?e.armor/2:e.armor;let d2=Math.max(1,dmg-arm);if(e.sh>0){const k=src==='storm'?2:1,a=Math.min(e.sh,d2*k);e.sh-=a;d2-=a/k;if(e.sh<=.5){e.sh=0;burst(e.u,e.v,8,'#8ad8ff',8)}if(d2<=.01){e.hit=.06;return}}e.hp-=d2;e.hit=.1;if(e.hp<=0)kill(e)}
