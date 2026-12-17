@@ -278,7 +278,7 @@ html.rot,html.rot body{overflow:hidden;position:fixed;inset:0}html.rot .app{posi
 <li>Kazandığın taçlarla Demirhane'de kalıcı güç alırsın. Daha az can kaybedersen daha çok yıldız ve taç gelir.</li>
 <li>Demirhane'de bir kulenin ustalığını açarsan, kule 3. seviyeden sonra iki uzmanlıktan birini seçebilir.</li>
 <li>Her gün yeni bir günün seferi ve üç görev gelir. Bitirdiğin haritada kahraman ve sonsuz mod açılır.</li>
-</ul><button class="go" id="hclose">Anladım</button></div></div>
+</ul><button class="go" id="hclose">Anladım</button><button id="hreset" style="margin-top:8px;font-size:13px;min-height:32px;opacity:.8">İlerlemeyi sıfırla</button></div></div>
 <div class="over" id="rot"><div class="box">
 <svg viewBox="0 0 18 18"><path fill="#1b1420" d="M2 5h14v8H2z"/><path fill="#5b5866" d="M3 6h12v6H3z"/><path fill="#e8b03a" d="M4 7h10v4H4z"/><path fill="#a8323a" d="M8 1h1v1h1v1H9v1H8zM6 2h2v1H6zM5 3h1v1H5z"/></svg>
 <h2>Telefonu yatay çevir</h2>
@@ -699,7 +699,7 @@ const TW={
 const TAGS={arrow:'Yarasaya güçlü · iskelet ve hayalete zayıf',cannon:'Kalabalığa ve goleme güçlü · uçanlara işlemez',frost:'Kurtları iyice yavaşlatır · Buz Devi bağışık',storm:'Zırh dinlemez, hayalete güçlü · taş golem bağışık',ballista:'Zırhı deler, goleme güçlü',bell:'Ölülere üç kat · hayalete güçlü',spikes:'Uçan ve hayalete işlemez',barracks:'Uçanları ve hayaletleri tutamaz'};
 const ORDER=['arrow','cannon','frost','storm','ballista','bell'];
 /* ekipmanın açıldığı harita ve dalga */
-const UNL={arrow:[0,0],cannon:[0,0],spikes:[0,3],frost:[0,5],storm:[1,0],ballista:[1,5],bell:[2,0],barracks:[0,2],reinf:[1,0]};
+const UNL={arrow:[0,0],barracks:[0,4],cannon:[4,0],spikes:[4,5],frost:[1,0],reinf:[1,0],storm:[5,0],bell:[2,0],ballista:[6,0]};
 
 const EN={
  goblin:{n:'goblin',hp:42,spd:.66,rew:5,col:'#7ab03e'},
@@ -758,11 +758,11 @@ const THEMES={
   grade:['rgba(40,60,160,.6)','rgba(160,90,200,.4)'],stage:'linear-gradient(#07061a,#1e1840 45%,#40305a 80%)'}
 };
 const MAPS=[
- {id:'koy',name:'Sınır Köyü',teaser:'Goblinler eski mağaradan iniyor.',theme:'dusk',ord:1,cols:22,rows:11,waves:12,gold:180,off:0,style:'mix',seed:7,
+ {id:'koy',name:'Sınır Köyü',teaser:'Goblinler eski mağaradan iniyor.',theme:'dusk',ord:1,cols:22,rows:11,waves:12,gold:140,off:0,style:'mix',seed:7,
   story:'Kuzeydeki eski mağaradan goblinler çıkmaya başladı. Köylüler kaleye sığındı, elimizde birkaç kule yeri ve biraz altın var. Mağaradan gelen yolu tut, kapıyı kimseye açtırma.',
   lines:['Mağaradan sesler geliyor. Yolun iki yanındaki taş yerlere kule dik.','Kuleleri köylüler kurar, biraz zaman alır. Erken davran.','Haritayı parmağınla kaydırabilirsin, yol uzun.'],
   paths:[[[-.6,1.6],[1.6,1.7],[3.6,2.3],[5.4,3.5],[6.6,5.1],[8,6.6],[10,7.4],[12,7],[13.4,5.6],[14.8,4.3],[16.6,3.9],[18.3,4.6],[19.6,5.5],[21,5.6]]],
-  holes:[[0,.48,8],[0,.7,11]],graves:[[16,1],[17,1],[18,1],[17,0],[19,1],[16,0]],houses:4},
+  holes:[],graves:[[16,1],[17,1],[18,1],[17,0],[19,1],[16,0]],houses:4},
  {id:'gecit',name:'Donmuş Geçit',teaser:'Kurt sürüleri iki geçitten iniyor.',theme:'snow',ord:2,cols:26,rows:12,waves:15,gold:260,off:3,style:'wolf',seed:21,
   story:'Kış erken geldi. Kurt sürüleri kuzeydeki iki ayrı geçitten aşağı iniyor, aralarında ork savaş beyleri de var. İki yol köprünün önünde birleşiyor; savunmayı orada yoğunlaştır.',
   lines:['İki geçitten birden geliyorlar. Yolların birleştiği yer kilit nokta.','Büyücülerimiz bu sefere katıldı. Yıldırım zırh dinlemez.'],
@@ -806,7 +806,7 @@ const MAPS=[
 ];
 /* dalga tasarımı: g goblin, w kurt, o ork, s iskelet, t trol, b yarasa, m şaman, R/I/L boss. g6/.8 = 6 goblin, 0.8 sn arayla */
 const WV={
- koy:['g6','g9','g6 w5','w10/.42','g8 t1','b6 g8','o3 g10/.7','g12 w6','m2 o4 g10','t2 w10 b6','o6 m3 g14 b8','R1 g16/.6 o4 t1'],
+ koy:['g5','g8','g10/.8','w6','g8 w6','o2 g8','o3 g10 w6','b6','g12 o4 b6','t1 g10','o5 w10 b8 g10','t2 o5 g14/.6 w8'],
  gecit:['w8','g8 w6','w12/.38','b8 w6','o3 w10 t1','G2 g10','w16/.34 o2','m2 o5 w8','b12 G2 w8','t2 w12','o4 K2 m3 b8 G2','w20/.3 t1','o8 m3 w10 b8','G4 t2 w14 b10','I1 w16/.4 o6 G3 m3 t2'],
  kul:['g8','w8 b4','g8 o3','G2 s10','w14/.36 m2','t2 b10','G3 m3 s12','o8 A4 w8','b16/.4 H6','t2 K4 o2 g12','m4 G4 w10','s20/.45 H10','t3 b12 o6','G5 m4 s14','w20/.3 A6 b10','o10 H12 m4','t4 G4 b12','s22 o8 m4','G6 t3 H12 b14','D1 o8 G4 m5 t2 b12'],
  deg:['g8','w6 g6','g10 b4','o2 g10','w12/.4','m1 g12 o2','b8 w8','t1 o4 g10','o5 w10 b6','m2 o5 g12','t2 b10 w8','R1 o5 g12 m1'],
@@ -1138,7 +1138,7 @@ function canBuild(c,r){return W.slotSet.has(key(c,r))&&!(S&&towerAt(c,r))}
 function canBar(c,r){return W.barSet.has(key(c,r))&&!(S&&towerAt(c,r))}
 function canTrap(u,v){if(roadDist(u,v)>RW-.15||u<1.6||u>COLS-2.4)return false;for(const t of S.towers)if(t.trap&&Math.hypot(t.u-u,t.v-v)<1)return false;for(const h of W.holes)if(Math.hypot(h.u-u,h.v-v)<1.1)return false;return true}
 const avail=k=>prog.eq.includes(k)&&!(S&&S.daily&&S.daily.ban&&S.daily.ban.includes(k));
-function checkUnlocks(quiet){for(const k in UNL){const[m0,w0]=UNL[k];if(prog.eq.includes(k))continue;if(POS(S.map)>POS(m0)||S.map===m0&&S.wave+1>=w0){prog.eq.push(k);saveProg();if(!quiet&&w0+m0>0){say(k==='reinf'?TW[k].d:`Demirciler ${TW[k].full.toLocaleLowerCase('tr')} hazırladı! ${TW[k].d}`,1);toast('Yeni ekipman: '+TW[k].full,2600);sfx('unlock')}}}}
+function checkUnlocks(quiet){for(const k in UNL){const[m0,w0]=UNL[k];if(prog.eq.includes(k))continue;if(POS(S.map)>POS(m0)||S.map===m0&&S.wave+1>=w0){prog.eq.push(k);saveProg();if(!quiet&&w0+m0>0){if(k!=='barracks')say(k==='reinf'?'Yeni: Takviye. Sol alttaki düğmeyle yola asker indir.':`Yeni: ${TW[k].full}. ${TAGS[k]||''}`,1);toast('Yeni ekipman: '+TW[k].full,2600);sfx('unlock')}}}}
 
 /* --- köylüler: kuleleri onlar kurar --- */
 function nearestHouse(u,v){let b=null,bd=1e9;for(const h of W.houses){const d=Math.hypot(h[0]+.5-u,h[1]+.6-v);if(d<bd){bd=d;b=h}}return b?{u:b[0]+.5,v:b[1]+.8}:{u:COLS-1.6,v:W.gate}}
@@ -1183,13 +1183,13 @@ function spawn(t,src,pi){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul();const o
  const hi=src&&open.length?open[Math.floor(Math.random()*open.length)]:-1,hole=hi>=0?W.holes[hi]:null;
  const e={t,pi:hole?hole.pi:Math.min(pi||0,W.paths.length-1),hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:hole?hole.d:0,lane:t==='troll'||d.boss?0:(Math.random()-.5)*.9,fly:!!d.fly,boss:!!d.boss,abT:3+Math.random()*2,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:hole?0:1,hole:hi};
  if(hole){e.lane*=.3;burst(hole.u,hole.v,1,'#6e4a2a',6);sfx('rise')}place(e);S.en.push(e);
- if(t==='troll'&&!S.said.troll){S.said.troll=1;say('Trol geliyor! Mancınıkları ve balistaları ona çevir.',1)}
- if(t==='bat'&&!S.said.bat){S.said.bat=1;say('Yarasalar! Uçanları askerler tutamaz, mancınık da vuramaz. Okçu ve büyücüye güven.',1)}
+ if(t==='troll'&&!S.said.troll){S.said.troll=1;say('Trol geliyor! Canı çok yüksek, kulelerini yükselt.',1)}
+ if(t==='bat'&&!S.said.bat){S.said.bat=1;say('Yarasalar! Askerler uçanları tutamaz, okçular vurur.',1)}
  if(t==='golem'&&!S.said.golem){S.said.golem=1;say('Taş golem! Yıldırım ona işlemez. Mancınık ve balistayla kır.',1)}
  if(t==='ghost'&&!S.said.ghost){S.said.ghost=1;say('Hayaletler! Ok ve kılıç içinden geçiyor. Büyücü ve çan kullan.',1)}
  if(!prog.seenEn)prog.seenEn=[];if(!prog.seenEn.includes(t)){prog.seenEn.push(t);saveProg()}
- if(t==='shieldman'&&!S.said.shield){S.said.shield=1;say('Kalkancılar geliyor! Ok ve balista kalkanlarına az işler, yanındakilere de kalkan verirler. Büyücü kulesi kalkanları çabuk kırar.',1)}
- if(t==='spider'&&!S.said.spider){S.said.spider=1;say('Örümcek ana geliyor! Ölünce yavrularını salar. Mancınık yavruları toplu temizler.',1)}
+ if(t==='shieldman'&&!S.said.shield){S.said.shield=1;say('Kalkancılar! Yanındakilere kalkan verir. Büyücü kulesi kalkanı çabuk kırar.',1)}
+ if(t==='spider'&&!S.said.spider){S.said.spider=1;say('Örümcek ana! Ölünce yavru salar, mancınık yavruları toplu temizler.',1)}
  if(t==='shaman'&&!S.said.sham){S.said.sham=1;say('Şaman çevresindekileri iyileştiriyor. Önce onu indir!',1)}
  if(d.boss){S.boss=e;sfx('horn');buzz([60,40,60]);S.shake=.6;toast(d.n+' geldi!',2400);say({reis:'Trol Reisi! Canı yarıya inince öfkelenip hızlanır.',buzdev:'Buz Devi kulelerimizi donduruyor. Kuleleri yolun farklı yerlerine dağıt.',lich:'Ölü Kral geldi. Yürürken yerden iskelet çağırıyor, onu çabuk düşür!',drake:'Kül Ejderi! Uçuyor, mancınık ona işlemez. Ateşiyle kuleleri bir süre susturur.'}[t],1)}}
 function special(e,dt){const d=EN[e.t];if(!d.heal&&!d.boss&&!d.shield)return;e.abT-=dt;if(e.abT>0)return;
@@ -1256,18 +1256,18 @@ function update(dt){time+=dt;
  S.shake=Math.max(0,S.shake-dt);
  if(S.running&&!S.over&&!S.queue.length&&!S.en.length){S.running=false;const bonus=Math.round((16+(S.wave+W.m.off)*4)*(S.daily&&S.daily.wbonus||1));mis('wave');if(S.lives>=S.wl)mis('clean');S.wl=S.lives;saveProg();S.gold+=bonus;toast(S.wave+'. dalga püskürtüldü · +'+bonus+' altın',2200);
   if(S.wave>=NW()){end(true);return}
-  checkUnlocks();if(S.wave===1&&!S.said.w1){S.said.w1=1;say('Güzel iş. Altınları yeni kulelere ya da yükseltmeye harca.')}
+  checkUnlocks();
   const nh=holesFor(S.wave+1);if(nh>holesFor(S.wave))say('Toprak titriyor. Bir sonraki dalgada yer yarılacak!');
   safe=snapOf()}}
 
 const canEarly=()=>S.running&&!S.queue.length&&S.wave<NW()&&!S.over;
-const earlyBonus=()=>Math.round(10+S.wave*2+S.en.length*1.5);
+const earlyBonus=()=>Math.round(5+S.wave+S.en.length*.6);
 function startWave(){if(scr!=='game'||S.over||S.wave>=NW())return;if(S.running&&!canEarly())return;
  if(S.running){const b=earlyBonus();S.gold+=b;S.txt.push({u:COLS-2,v:W.gate,h:20,s:'+'+b,life:1.2});toast('Erken çağrı · +'+b+' altın',1600);mis('early')}else{safe=snapOf();S.wl=S.lives}
  S.wave++;S.queue=S.queue.concat(makeWave(S.wave));S.spawnT=0;S.running=true;sfx('wave');
  let opened=false;for(let i=0;i<holesFor(S.wave);i++)if(!S.holes[i]){S.holes[i]=.001;opened=true}
- if(opened){const nh=W.holes[S.holes.findIndex(h=>h===.001)]||W.holes[0];S.spawnT=S.said.crack?2.6:3.4;S.holeT=6;toast('Yer yarılıyor!',2000);sfx('quake');if(nh){const q=pj(nh.u,nh.v);camTo(q.x,q.y,.9)}if(!S.said.crack){S.said.crack=1;say('Toprak burada yarıldı! Düşmanların bir kısmı bu çukurdan çıkacak. Yakınına kule dik.',1)}}else toast(S.wave+'. dalga geliyor',1500);
- const wi=W.holes.findIndex((h,i)=>!S.holes[i]&&h.w===S.wave+1);if(wi>=0){const o=W.holes[wi],go=()=>{if(scr!=='game'||S.over)return;const q=pj(o.u,o.v);camTo(q.x,q.y,.9);toast('Toprak çatlıyor!',2000);sfx('quake');S.shake=Math.max(S.shake,.2);say('Dikkat! Şuradaki toprak çatlamaya başladı. Bir sonraki dalgada yarılacak ve oradan da düşman çıkacak. Yakınına kule dik.',1)};if(opened)setTimeout(go,3200);else go()}
+ if(opened){const nh=W.holes[S.holes.findIndex(h=>h===.001)]||W.holes[0];S.spawnT=S.said.crack?2.6:3.4;S.holeT=6;toast('Yer yarılıyor!',2000);sfx('quake');if(nh){const q=pj(nh.u,nh.v);camTo(q.x,q.y,.9)}if(!S.said.crack){S.said.crack=1;say('Toprak yarıldı! Düşmanın bir kısmı buradan çıkacak.',1)}}else toast(S.wave+'. dalga geliyor',1500);
+ const wi=W.holes.findIndex((h,i)=>!S.holes[i]&&h.w===S.wave+1);if(wi>=0){const o=W.holes[wi],go=()=>{if(scr!=='game'||S.over)return;const q=pj(o.u,o.v);camTo(q.x,q.y,.9);toast('Toprak çatlıyor!',2000);sfx('quake');S.shake=Math.max(S.shake,.2);say('Toprak çatlıyor! Sonraki dalgada buradan da düşman çıkacak.',1)};if(opened)setTimeout(go,3200);else go()}
  ui(true)}
 
 function end(win){S.over=true;S.won=win;closePop();
@@ -1513,7 +1513,7 @@ function renderTowerPop(){const t=sel;if(!t)return;const st=stats(t),mx=t.lv>=MA
 function buy(k){if(!spot||S.gold<TW[k].cost)return;let t;
  if(spot.trap){if(!canTrap(spot.u,spot.v))return;t=mkTower(k,-1,-1,1,TW[k].cost,'ilk',spot.u,spot.v)}else if(spot.bar){if(!canBar(spot.c,spot.r)||k!=='barracks')return;t=mkTower(k,spot.c,spot.r)}else{if(!canBuild(spot.c,spot.r)||TW[k].bar)return;t=mkTower(k,spot.c,spot.r)}
  S.gold-=TW[k].cost;S.built++;mis('build');S.towers.push(t);hire(t,'build');sfx('place');closePop();ui(true);
- if(!S.said.build){S.said.build=1;say('Köylüler yola çıktı. Kule onlar varınca yükselmeye başlar.')}}
+ }
 function pickBr(x){const t=sel;if(!t||t.job||t.br||t.lv<MAXLV)return;const c=brCost(t);if(S.gold<c)return;S.gold-=c;t.inv+=c;t.brp=x;hire(t,'up');mis('up');sfx('place');renderTowerPop();ui(true)}
 function upgrade(){if(!sel||sel.lv>=MAXLV||sel.job)return;const c=upCost(sel);if(S.gold<c)return;S.gold-=c;sel.inv+=c;hire(sel,'up');mis('up');sfx('place');renderTowerPop();ui(true)}
 function sell(){if(!sel)return;if(sel.men)for(const s of sel.men){relS(s);s.gone=true}const v=sellVal(sel);S.gold+=v;S.txt.push({u:sel.u,v:sel.v,h:12,s:'+'+v,life:.9});S.towers=S.towers.filter(t=>t!==sel);sfx('kill');closePop();ui(true)}
@@ -1530,6 +1530,7 @@ let talkLast='';
 function cmdTalk(){const C=[],al=S.en.filter(e=>!e.dead);
  if(S.lives<=5&&S.lives>0)C.push('Kapı çatırdıyor! Kuleleri hemen güçlendir.','Az kaldı, dayan! Altını kapıya yakın kulelere harca.');
  const bs=al.find(e=>e.boss);if(bs&&LORE[bs.t])C.push(`Önce ${EN[bs.t].n} düşmeli. ${LORE[bs.t]}`);
+ if(!C.length&&W.m.lines&&Math.random()<.35)C.push(...W.m.lines);
  if(!C.length&&Math.random()<.55){
   if(S.running&&al.length>6&&!$('abil').disabled)C.push('Ok yağmuru hazır. Kalabalığın üstüne bırak!');
   if(!S.running&&S.wave<NW()){try{const q=makeWave(S.wave+1),ks=[...new Set(q.map(o=>o.t))].filter(k=>LORE[k]),k=ks[Math.floor(Math.random()*ks.length)];if(k)C.push(`Sıradaki dalgada ${EN[k].n} var. ${LORE[k]}`)}catch(e){}}
@@ -1637,7 +1638,7 @@ function toMaps(){scr='maps';closePop();$('ov').classList.remove('on');showScr('
   const c=el.querySelector('canvas'),sc=Math.min(1,200/wd.WW);c.width=Math.round(wd.WW*sc);c.height=Math.round((wd.NEARY-wd.FARY+60)*sc);const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(wd.bg,0,wd.FARY-40,wd.WW,wd.NEARY-wd.FARY+60,0,0,c.width,c.height);
   el.onclick=()=>toStory(i);box.appendChild(el)});
  setWorld(cur)}
-function toStory(i){const m=MAPS[i];scr='story';showScr('story');drawFace('sfc');$('snum').textContent=(POS(i)+1)+'. bölüm · '+REG[m.theme]+' · '+m.waves+' dalga';$('sname').textContent=m.name;$('stext').textContent=m.story;
+function toStory(i){const m=MAPS[i];scr='story';showScr('story');drawFace('sfc');$('snum').textContent=(POS(i)+1)+'. bölüm · '+REG[m.theme]+' · '+m.waves+' dalga';$('sname').textContent=m.name;$('stext').textContent=m.teaser;
  const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&(UNL[k][1]>0||i>0)).map(k=>TW[k].full+(UNL[k][1]?` (${UNL[k][1]}. dalgada)`:''));
  $('snew').textContent=nw.length?'Bu seferde gelecek yeni ekipman: '+nw.join(', ')+'.':'';
  const can=!!prog.done[m.id];let md='normal';const box=$('smodes'),eb=(prog.endless||{})[m.id]||0;
@@ -1678,11 +1679,12 @@ function tutTick(dt){const T=$('tut');if(!TUT){btTick(dt);return}const show=scr=
  else if(st==='up'){const t=S.towers.find(t=>!t.trap&&!t.job&&t.lv<MAXLV);if(popOn&&popKind==='tower'){tg=top($('pu'));msg='Yükselt\'e bas. Yükselen kule daha sert ve daha uzağa vurur.'}else if(t){const p=pj(t.u,t.v);tg=W2S(p.x,p.y-24);msg='Dalga bitti, altın kazandın. Şimdi kulelerinden birine dokun.'}}
  else if(st==='done'){msg='Tamamdır! Altın biriktikçe yeni kule dik ve yükselt. Takılırsan sol alttaki komutana dokun, ipucu verir.';if(TUT.t>6){tutEnd();return}}
  if($('tutt').textContent!==msg)$('tutt').textContent=msg;{let low=false;if(popOn){const pr=RR(pop),ar=RR(document.querySelector('.app'));low=pr.top+pr.height/2<ar.top+ar.height*.55}$('tutb').classList.toggle('low',low)}const P=$('tutp');if(tg){P.style.display='block';P.style.transform=`translate(${Math.round(tg.x-13)}px,${Math.round(tg.y-30)}px)`}else P.style.display='none'}
+$('hreset').onclick=()=>{if(!confirm('Bütün ilerleme, taçlar ve açılan haritalar silinsin mi?'))return;try{localStorage.removeItem('km-prog')}catch(e){}location.reload()};
 $('tutx').onclick=()=>{if(BT)btEnd();else tutEnd();sfx('place')};
 function startMap(i,quick,hero,md){const tutOn=!prog.tut&&!prog.done.koy&&MAPS[i].id==='koy'&&!hero&&!(md&&(md.endless||md.daily));showScr('game');$('ov').classList.remove('on');load({map:i,hero,...(md||{})});scr='game';sayQ=[];sayCur=null;checkUnlocks(true);drawFace('cmdc');
  const sp=pj(0,W.spawns[0].v),gt=pj(COLS-1,W.gate);if(quick){cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam()}else{cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam();cam.tw=null;setTimeout(()=>{if(scr==='game')camTo(sp.x+VW*.22,sp.y,3.2)},900)}
- if(S.daily)say('Günün seferi: '+S.daily.mods.map(k=>DMODS.find(x=>x.k===k).n).join(', ')+'. '+S.daily.waves+' dalga dayan.');else if(S.endless)say('Sonsuz savunma. Her on dalgada bir boss gelir, dayanabildiğin kadar dayan.');else if(!tutOn)W.m.lines.forEach(l=>say(l));if(i>0&&prog.seen)sayQ=sayQ.filter(l=>!l.includes('kaydır'));
- const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&UNL[k][1]===0&&i>0);nw.forEach(k=>say(`Yeni ekipman: ${TW[k].full}. ${TW[k].d}`));
+ if(S.daily)say('Günün seferi: '+S.daily.mods.map(k=>DMODS.find(x=>x.k===k).n).join(', ')+'. '+S.daily.waves+' dalga dayan.');else if(S.endless)say('Sonsuz savunma. Her on dalgada bir boss gelir, dayanabildiğin kadar dayan.');else if(!tutOn&&W.m.lines[0])say(W.m.lines[0]);if(i>0&&prog.seen)sayQ=sayQ.filter(l=>!l.includes('kaydır'));
+ const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&UNL[k][1]===0&&i>0);nw.forEach(k=>say(`Yeni: ${TW[k].full}. ${TAGS[k]||''}`));
  BT=null;if(tutOn)tutStart();else if(TUT){TUT=null;$('tut').classList.remove('on')}
  ui(true)}
 function pauseMenu(){if(scr!=='game'||S.over)return;S.paused=true;closePop();ui(true);
