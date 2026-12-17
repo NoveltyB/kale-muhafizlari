@@ -1749,7 +1749,7 @@ function toMaps(){thq=[];scr='maps';closePop();$('ov').classList.remove('on');sh
  setWorld(cur);setTimeout(thRun,60);const nx=box.querySelector('.card.next');if(nx)requestAnimationFrame(()=>{box.scrollLeft=Math.max(0,nx.offsetLeft-box.clientWidth/2+nx.offsetWidth/2)})}
 function toStory(i){const m=MAPS[i];scr='story';showScr('story');drawFace('sfc');$('snum').textContent=(POS(i)+1)+'. bölüm · '+REG[m.theme]+' · '+m.waves+' dalga';$('sname').textContent=m.name;$('stext').textContent=m.teaser;
  const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&(UNL[k][1]>0||i>0)).map(k=>TW[k].full+(UNL[k][1]?` (${UNL[k][1]}. dalgada)`:''));
- $('snew').textContent=nw.length?'Bu seferde gelecek yeni ekipman: '+nw.join(', ')+'.':'';
+ if(POS(i)===6)nw.push('Maden ocağı (haritanın üst kenarında)');if(POS(i)===5)nw.push('5 dalgada bir lütuf seçimi');$('snew').textContent=nw.length?'Bu seferde yeni: '+nw.join(', ')+'.':'';
  const can=!!prog.done[m.id];let md='normal';const box=$('smodes'),eb=(prog.endless||{})[m.id]||0;
  const MD={normal:['Normal',`${m.waves} dalga. Yıldız ve taç kazan.`],hero:['☠ Kahraman','Düşmanlar %45 daha güçlü, kale 10 canla başlar. İlk zaferde 45 taç.'],endless:['∞ Sonsuz',`Dalgalar bitmez, her 10 dalgada boss gelir. ${eb?'En iyi: '+eb+'. dalga.':'Henüz rekor yok.'}`]};
  const upd=()=>{box.innerHTML='';for(const k of['normal','hero','endless']){const b=document.createElement('button');b.textContent=MD[k][0];b.className=md===k?'on':'';b.disabled=k!=='normal'&&!can;b.onclick=()=>{md=k;upd()};box.appendChild(b)}$('smd').textContent=can||md!=='normal'?MD[md][1]:'Haritayı kurtarınca kahraman ve sonsuz mod açılır.'};upd();
