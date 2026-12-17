@@ -699,7 +699,7 @@ const TW={
 const TAGS={arrow:'Yarasaya güçlü · iskelet ve hayalete zayıf',cannon:'Kalabalığa ve goleme güçlü · uçanlara işlemez',frost:'Kurtları iyice yavaşlatır · Buz Devi bağışık',storm:'Zırh dinlemez, hayalete güçlü · taş golem bağışık',ballista:'Zırhı deler, goleme güçlü',bell:'Ölülere üç kat · hayalete güçlü',spikes:'Uçan ve hayalete işlemez',barracks:'Uçanları ve hayaletleri tutamaz'};
 const ORDER=['arrow','cannon','frost','storm','ballista','bell'];
 /* ekipmanın açıldığı harita ve dalga */
-const UNL={arrow:[0,0],barracks:[0,4],cannon:[4,0],spikes:[4,5],frost:[1,0],reinf:[1,0],storm:[5,0],bell:[2,0],ballista:[6,0]};
+const UNL={arrow:[0,0],barracks:[8,0],cannon:[4,0],spikes:[9,0],reinf:[10,0],frost:[1,0],storm:[5,0],bell:[2,0],ballista:[6,0]};
 
 const EN={
  goblin:{n:'goblin',hp:42,spd:.66,rew:5,col:'#7ab03e'},
@@ -758,64 +758,96 @@ const THEMES={
   grade:['rgba(40,60,160,.6)','rgba(160,90,200,.4)'],stage:'linear-gradient(#07061a,#1e1840 45%,#40305a 80%)'}
 };
 const MAPS=[
- {id:'koy',name:'Sınır Köyü',teaser:'Goblinler eski mağaradan iniyor.',theme:'dusk',ord:1,cols:22,rows:11,waves:12,gold:140,off:0,style:'mix',seed:7,
-  story:'Kuzeydeki eski mağaradan goblinler çıkmaya başladı. Köylüler kaleye sığındı, elimizde birkaç kule yeri ve biraz altın var. Mağaradan gelen yolu tut, kapıyı kimseye açtırma.',
-  lines:['Mağaradan sesler geliyor. Yolun iki yanındaki taş yerlere kule dik.','Kuleleri köylüler kurar, biraz zaman alır. Erken davran.','Haritayı parmağınla kaydırabilirsin, yol uzun.'],
+ {id:'koy',name:'Sınır Köyü',teaser:'Goblinler eski mağaradan iniyor.',theme:'dusk',ord:1,cols:22,rows:11,waves:5,gold:140,off:0,style:'mix',seed:7,
+  lines:['Mağaradan sesler geliyor. Yolun yanındaki taş yerlere kule dik.'],
   paths:[[[-.6,1.6],[1.6,1.7],[3.6,2.3],[5.4,3.5],[6.6,5.1],[8,6.6],[10,7.4],[12,7],[13.4,5.6],[14.8,4.3],[16.6,3.9],[18.3,4.6],[19.6,5.5],[21,5.6]]],
-  holes:[],graves:[[16,1],[17,1],[18,1],[17,0],[19,1],[16,0]],houses:4},
- {id:'gecit',hpk:1.25,name:'Donmuş Geçit',teaser:'Kurt sürüleri iki geçitten iniyor.',theme:'snow',ord:2,cols:26,rows:12,waves:15,gold:260,off:3,style:'wolf',seed:21,
-  story:'Kış erken geldi. Kurt sürüleri kuzeydeki iki ayrı geçitten aşağı iniyor, aralarında ork savaş beyleri de var. İki yol köprünün önünde birleşiyor; savunmayı orada yoğunlaştır.',
-  lines:['İki geçitten birden geliyorlar. Yolların birleştiği yer kilit nokta.','Büyücülerimiz bu sefere katıldı. Yıldırım zırh dinlemez.'],
+  holes:null,graves:[[16,1],[17,1],[18,1],[17,0],[19,1],[16,0]],houses:4},
+ {id:'gecit',hpk:2.1,name:'Donmuş Geçit',teaser:'Kurt sürüleri iki geçitten iniyor.',theme:'snow',ord:6,cols:26,rows:12,waves:9,gold:220,off:2,style:'wolf',seed:21,
+  lines:['İki geçitten geliyorlar. Yolların birleştiği yer kilit nokta.'],
   paths:[[[-.6,1.4],[2,1.6],[4.5,2.2],[7,3],[9.5,4.6],[11.5,5.8],[13.5,6.2],[15.5,6],[17.5,5],[19.5,4.4],[21.5,5],[23.2,6],[25,6]],
          [[-.6,10.4],[2,10.2],[4.6,9.4],[7,8.6],[9.6,7.4],[11.6,6.5],[13.5,6.2],[15.5,6],[17.5,5],[19.5,4.4],[21.5,5],[23.2,6],[25,6]]],
-  holes:[[0,.8,10]],graves:[],houses:4},
- {id:'bataklik',hpk:1.2,name:'Lanetli Bataklık',teaser:'Ölüler mezarlarından kalkıyor.',theme:'moor',ord:3,cols:30,rows:13,waves:18,gold:320,off:6,style:'undead',seed:5,
-  story:'Bataklığın ortasındaki eski mezarlıkta biri ölüleri uyandırdı. Toprak her gece biraz daha yarılıyor, iskeletler çukurlardan çıkıyor. Bu kale düşerse ardında savunacak yer kalmıyor.',
-  lines:['Toprak her an yarılabilir. Çukurların yakınına kule koy.','Rahipler kutsal çanı getirdi. Ölülere karşı en iyi silahımız o.'],
+  holes:null,graves:[],houses:4},
+ {id:'bataklik',hpk:1.2,name:'Lanetli Bataklık',teaser:'Ölüler mezarlarından kalkıyor.',theme:'moor',ord:11,cols:30,rows:13,waves:12,gold:300,off:4,style:'undead',seed:5,
+  lines:['İskeletler çukurlardan çıkar. Çan sesi ölülere üç kat işler.'],
   paths:[[[-.6,2],[2,2],[4,2.6],[6,4],[6.8,6],[6.6,8.2],[7.6,10],[9.6,10.8],[12,10.4],[13.6,8.8],[14.2,6.6],[15,4.4],[16.6,2.8],[18.8,2.4],[21,3.2],[22.4,5],[23.6,6.6],[25.6,7.2],[29,7]]],
-  holes:[[0,.22,2],[0,.48,6],[0,.68,10],[0,.86,14]],graves:[[10,5],[11,5],[10,6],[11,7],[18,5],[19,5],[19,6],[20,6],[3,7],[2,8]],houses:3},
- {id:'kul',hpk:1.25,name:'Kül Vadisi',teaser:'Volkanın ağzında bir ejder uyandı.',theme:'ash',ord:4,cols:32,rows:14,waves:20,gold:450,off:4,style:'mix',seed:13,
-  story:'Bütün bu karanlığın kaynağını bulduk. Kül Vadisi\'ndeki volkanın ağzında eski bir ejder uyanmış, goblinler de ölüler de onun külünden güç alıyor. Vadinin iki geçidi kalemizde birleşiyor. Burayı tutarsak sefer biter.',
-  lines:['İki geçitten de gelecekler, toprak da yarılacak. Kuleleri yolların birleştiği yere yığ.','Lav gölü kenarında kule yeri az. Her yeri iyi kullan.','Ejder uçarak gelir. Okçu ve büyücüleri hazır tut.'],
+  holes:null,graves:[[10,5],[11,5],[10,6],[11,7],[18,5],[19,5],[19,6],[20,6],[3,7],[2,8]],houses:3},
+ {id:'kul',hpk:1.5,name:'Kül Vadisi',teaser:'Volkanın ağzında bir ejder uyandı.',theme:'ash',ord:20,cols:32,rows:14,waves:20,gold:444,off:7,style:'mix',seed:13,
+  lines:['Ejder uçarak gelir. Okçu ve büyücüleri hazır tut.'],
   paths:[[[-.6,2],[2.5,2.2],[5,3.2],[7,5],[8.5,7.2],[10.5,8.2],[13,7.6],[15,6],[17,4.4],[19.5,4],[22,5],[24,6.8],[26.5,7.4],[29,7.2],[31,7.2]],
          [[-.6,11.8],[3,11.6],[6,10.8],[9,11.4],[12,12],[15,11.2],[17.5,9.8],[20,9.2],[22.4,8.2],[24,6.8],[26.5,7.4],[29,7.2],[31,7.2]]],
-  holes:[[0,.34,4],[1,.5,9],[0,.62,14]],graves:[],houses:3},
- {id:'deg',name:'Değirmen Yolu',teaser:'Goblinler değirmeni yağmalamaya geliyor.',theme:'dusk',ord:1.5,cols:24,rows:11,waves:12,gold:200,off:2,style:'mix',seed:31,
-  story:'Mağaradan kaçan goblinler toparlanıp güneydeki değirmene yöneldi. Köyün bütün unu orada. Yol tepeyi dolanıp kaleye iniyor, kıvrımlarda kuleler iki yolu birden görür.',
-  lines:['Yol tepeyi dolanıyor. Kıvrımların ortasına koyduğun kule iki tarafı da vurur.','Kurtlar hızlı gelir, buz kulesi onları yavaşlatır.'],
+  holes:null,graves:[],houses:3},
+ {id:'deg',name:'Değirmen Yolu',teaser:'Goblinler değirmeni yağmalamaya geliyor.',theme:'dusk',ord:3,cols:24,rows:11,waves:7,gold:172,off:1,style:'mix',seed:31,
+  lines:['Yarasalar uçarak gelir. Askerler ve mancınık onlara işlemez.'],
   paths:[[[-.6,8.6],[2,8.4],[4,7.4],[5.2,5.6],[5,3.6],[6.2,2],[8.4,1.6],[10.4,2.4],[11.4,4.2],[11.6,6.4],[12.6,8.4],[14.6,9.2],[16.8,8.6],[18.2,6.8],[19.4,5.2],[21,4.8],[23,4.8]]],
-  holes:[[0,.62,9]],graves:[],houses:4},
- {id:'buzgol',hpk:1.2,name:'Karlı Orman',teaser:'Sürüler ormanın iki yanından iniyor.',theme:'snow',ord:2.5,cols:26,rows:12,waves:14,gold:270,off:5,style:'wolf',seed:44,
-  story:'Geçidi tuttuk ama sürüler çam ormanının içinden dolanmaya başladı. Biri kuzeyden, biri güneyden geliyor. İki yol ormanın doğusunda birleşip kaleye uzanıyor.',
-  lines:['İki yandan geliyorlar. Birleşme noktasından önce ikisini de inceltmeye bak.','Buz devinin ayak sesleri ormanı titretiyor. Son dalgaya güçlü gir.'],
+  holes:null,graves:[],houses:4},
+ {id:'buzgol',hpk:1.5,name:'Karlı Orman',teaser:'Sürüler ormanın iki yanından iniyor.',theme:'snow',ord:8,cols:26,rows:12,waves:10,gold:252,off:2,style:'wolf',seed:44,
+  lines:['Büyücü kulesi geldi. Yıldırım zırh dinlemez.'],
   paths:[[[-.6,2.4],[2.4,2.2],[5,2.8],[7.6,2.4],[10.2,2],[12.6,2.8],[14.4,4.4],[16,6.2],[18.4,6.8],[21,6.4],[23,6],[25,6]],
          [[-.6,9.8],[2.6,10],[5.2,9.4],[7.8,10],[10.4,10.2],[12.6,9.4],[14.4,7.8],[16,6.2],[18.4,6.8],[21,6.4],[23,6],[25,6]]],
-  holes:[],graves:[],houses:3},
- {id:'kilise',hpk:1.2,name:'Yıkık Manastır',teaser:'Manastırın mahzenleri açıldı.',theme:'moor',ord:3.5,cols:28,rows:12,waves:16,gold:330,off:7,style:'undead',seed:58,
-  story:'Bataklığı temizledik ama ölüler durmadı. İzleri tepedeki yıkık manastıra çıkıyor. Mahzenlerin kapısı açık, yol manastırın etrafından kıvrılarak bize iniyor.',
-  lines:['Mahzenler üç yerden açılacak. Çukurlara yakın kule yerlerini boş bırakma.','Hayaletlere ok yarım işler. Büyücü kulesi ve çan sesi daha etkili.'],
+  holes:null,graves:[],houses:3},
+ {id:'kilise',hpk:1.4,name:'Yıkık Manastır',teaser:'Manastırın mahzenleri açıldı.',theme:'moor',ord:13,cols:28,rows:12,waves:14,gold:332,off:4,style:'undead',seed:58,
+  lines:['Örümcek ana ölünce yavru salar. Balista zırhı deler.'],
   paths:[[[-.6,6],[2.4,6.2],[4.6,5],[6,3.2],[8,2],[10.6,2.2],[12.4,3.6],[13,5.8],[12.2,8],[12.8,10],[15,10.8],[17.6,10.2],[19,8.4],[19.6,6.2],[21,4.4],[23.2,4],[25.4,5],[27,5.4]]],
-  holes:[[0,.3,3],[0,.55,7],[0,.8,11]],graves:[[8,4],[9,4],[9,5],[16,7],[17,7],[16,8],[22,7],[23,7]],houses:3},
- {id:'lav',hpk:1.1,name:'Lav Kıyısı',teaser:'Ejderin ordusu lav gölünü aşıyor.',theme:'ash',ord:3.8,cols:30,rows:13,waves:18,gold:420,off:6,style:'mix',seed:71,
-  story:'Kül Vadisi\'ne girmeden önce lav gölünün kıyısındaki eski kaleyi tutmamız gerek. Ejderin ordusu gölün iki yanından geliyor. Burası düşerse vadiye giden yol kapanır.',
-  lines:['İki yol gölün doğusunda birleşiyor. Asıl savunmayı orada kur.','Golemler yıldırıma bağışık. Gülle ve balista onları daha çabuk indirir.'],
+  holes:null,graves:[[8,4],[9,4],[9,5],[16,7],[17,7],[16,8],[22,7],[23,7]],houses:3},
+ {id:'lav',hpk:1.2,name:'Lav Kıyısı',teaser:'Ejderin ordusu lav gölünü aşıyor.',theme:'ash',ord:16,cols:30,rows:13,waves:16,gold:380,off:5,style:'mix',seed:71,
+  lines:['Lav kıyısında kule yeri az. Her yeri iyi kullan.'],
   paths:[[[-.6,3],[2.6,3.2],[5.4,4.4],[7.6,6.2],[10,6.8],[12.6,6],[15,5],[17.4,5.6],[19.6,7],[22,7.6],[24.6,7],[27,6.6],[29,6.6]],
          [[-.6,11],[3,10.6],[6,9.6],[8.6,10.4],[11.4,11],[14,10.2],[16.4,9],[18.6,8.2],[19.6,7],[22,7.6],[24.6,7],[27,6.6],[29,6.6]]],
-  holes:[[0,.4,5],[1,.55,10]],graves:[],houses:3}
-
+  holes:null,graves:[],houses:3},
+ {id:'tarla',name:'Buğday Tarlası',teaser:'Orklar tarlaları ezip geçiyor.',theme:'dusk',ord:2,cols:22,rows:11,waves:6,gold:156,off:0,style:'mix',seed:83,
+  lines:['Orklar geliyor. Kalın derili olurlar, kuleni yükseltmeyi unutma.'],
+  paths:[[[-0.6,5],[2,5.2],[4,6.8],[6,8.4],[8.4,8.6],[10.4,7.2],[11.4,5],[12.6,3],[14.6,2.2],[16.8,2.8],[18.4,4.4],[19.8,5.4],[21,5.4]]],
+  holes:null,graves:[],houses:4},
+ {id:'kayin',name:'Kayın Ormanı',teaser:'Troller ağaçları deviriyor.',theme:'dusk',ord:4,cols:24,rows:11,waves:8,gold:188,off:1,style:'mix',seed:97,
+  lines:['Trol çok dayanıklı. Yolun üstüne diken kur, yavaşlasın.'],
+  paths:[[[-0.6,2.4],[2.4,2.6],[4.6,3.6],[6,5.4],[6.4,7.6],[8,9],[10.4,9.2],[12.4,8],[13.2,6],[14.4,4],[16.4,3],[18.6,3.4],[20.4,4.8],[22,5.4],[23,5.4]]],
+  holes:null,graves:[],houses:4},
+ {id:'kopru',name:'Eski Köprü',teaser:'Trol Reisi köprünün öbür yakasında.',theme:'dusk',ord:5,cols:24,rows:12,waves:8,gold:204,off:1,style:'mix',seed:109,
+  lines:['Şaman yanındakileri iyileştirir. Önce onu indir.'],
+  paths:[[[-0.6,9],[2.4,8.8],[4.4,7.4],[5,5.2],[4.6,3],[6,1.6],[8.6,1.6],[10.2,3],[10.8,5.2],[11.6,7.4],[13.4,8.8],[15.8,8.8],[17.4,7.2],[18,5],[19.4,3.4],[21.4,3.4],[23,4]]],
+  holes:null,graves:[],houses:3},
+ {id:'yayla',hpk:1.8,name:'Çoban Yaylası',teaser:'Kalkancılar yaylayı tuttu.',theme:'snow',ord:7,cols:26,rows:12,waves:10,gold:236,off:2,style:'wolf',seed:121,
+  lines:['Kalkancılar yanındakilere kalkan verir. Büyücüyü bekleme, kalkanı mancınıkla kır.'],
+  paths:[[[-0.6,3],[2.6,3.2],[5.4,2.6],[8,3.4],[10,5],[12,6.2],[14.6,6.4],[17,6],[19.6,5.2],[22,5.4],[24,6],[25,6]],[[-0.6,9.6],[2.4,9.4],[5,10],[7.8,9.2],[10,7.6],[12,6.2],[14.6,6.4],[17,6],[19.6,5.2],[22,5.4],[24,6],[25,6]]],
+  holes:null,graves:[],houses:4},
+ {id:'buzmag',hpk:1.4,name:'Buz Mağarası',teaser:'Mağaranın içinden kurt ulumaları geliyor.',theme:'snow',ord:9,cols:26,rows:12,waves:11,gold:268,off:3,style:'wolf',seed:133,
+  lines:['Mağara uzun, yol dolambaçlı. Kıvrımlara kule koy.'],
+  paths:[[[-0.6,6],[2,6.2],[3.8,4.6],[4.6,2.6],[6.4,1.6],[8.6,2.2],[9.4,4.2],[9.2,6.4],[9.8,8.6],[11.6,10],[14,10.2],[15.8,8.8],[16.4,6.6],[17,4.4],[18.6,2.8],[20.8,2.6],[22.4,4],[23.6,5.6],[25,5.8]]],
+  holes:null,graves:[],houses:3},
+ {id:'kartal',hpk:1.2,name:'Kartal Tepesi',teaser:'Buz Devi tepeden iniyor.',theme:'snow',ord:10,cols:28,rows:12,waves:12,gold:284,off:3,style:'wolf',seed:145,
+  lines:['Buz Devi kulelerini dondurur. Kuleleri yola dağıt.'],
+  paths:[[[-0.6,1.8],[3,2],[6,2.8],[8.6,4.2],[11,4.4],[13.6,3.6],[16,4.4],[18,6],[20.4,6.6],[23,6.2],[25.4,6],[27,6]],[[-0.6,10.2],[3,10],[6,9.4],[8.4,8],[10.6,8.6],[13,9.4],[15.4,8.6],[17,7.2],[18,6],[20.4,6.6],[23,6.2],[25.4,6],[27,6]]],
+  holes:null,graves:[],houses:3},
+ {id:'sisli',hpk:1.25,name:'Sisli Köy',teaser:'Sisin içinde hayaletler dolaşıyor.',theme:'moor',ord:12,cols:28,rows:12,waves:13,gold:316,off:4,style:'undead',seed:157,
+  lines:['Hayaletlerin içinden ok geçer. Büyücü ve çan kullan.'],
+  paths:[[[-0.6,3],[2.6,3],[4.6,4.4],[5.6,6.6],[7.4,8.4],[10,8.8],[12.2,7.6],[13,5.4],[14.6,3.4],[17,2.6],[19.4,3.4],[20.6,5.4],[21.4,7.6],[23.4,8.8],[25.6,8],[27,7.4]]],
+  holes:null,graves:[],houses:4},
+ {id:'mezar',hpk:1.35,name:'Mezarlık Yolu',teaser:'İki mezarlıktan ölüler yürüyor.',theme:'moor',ord:14,cols:28,rows:13,waves:14,gold:348,off:5,style:'undead',seed:169,
+  lines:['İki yoldan ölüler geliyor. Birleşme noktasını sağlam tut.'],
+  paths:[[[-0.6,2.6],[3,2.8],[6,3.6],[8.6,5],[11,6.4],[13.6,6.8],[16,6.2],[18.6,5.4],[21,5.8],[23.4,6.6],[25.6,6.6],[27,6.6]],[[-0.6,10.6],[3,10.4],[6,9.6],[8.6,8.6],[11,7.4],[13.6,6.8],[16,6.2],[18.6,5.4],[21,5.8],[23.4,6.6],[25.6,6.6],[27,6.6]]],
+  holes:null,graves:[],houses:3},
+ {id:'karakule',hpk:1.4,name:'Kara Kule',teaser:'Ölü Kral kulesinden çıktı.',theme:'moor',ord:15,cols:30,rows:13,waves:15,gold:364,off:5,style:'undead',seed:181,
+  lines:['Ölü Kral kulenin tepesinde bekliyor. Son dalgaya güçlü gir.'],
+  paths:[[[-0.6,10],[2.4,10],[4.4,8.6],[5,6.4],[4.6,4.2],[5.8,2.4],[8,1.8],[10.2,2.6],[11.2,4.6],[11.4,6.8],[12.4,9],[14.4,10.4],[16.8,10.2],[18.4,8.6],[19,6.4],[19.6,4.2],[21.2,2.6],[23.4,2.4],[25.2,3.6],[26.4,5.4],[28,6],[29,6]]],
+  holes:null,graves:[],houses:3},
+ {id:'obsidyen',hpk:1.6,name:'Obsidyen Geçidi',teaser:'Golemler kara camdan bir yoldan iniyor.',theme:'ash',ord:17,cols:30,rows:13,waves:16,gold:396,off:6,style:'mix',seed:193,
+  lines:['İki geçitten golemler iniyor. Mancınık ve balista onları kırar.'],
+  paths:[[[-0.6,2],[3,2.2],[6,3.4],[8.4,5.2],[10.6,6.2],[13,6],[15.4,5],[18,4.6],[20.4,5.6],[22.6,6.8],[25,7],[27.4,6.6],[29,6.6]],[[-0.6,11],[3,10.8],[6,10],[8.6,10.6],[11.4,11],[14,10.2],[16.6,9],[19,8.2],[20.8,7.4],[22.6,6.8],[25,7],[27.4,6.6],[29,6.6]]],
+  holes:null,graves:[],houses:3},
+ {id:'duman',hpk:1.5,name:'Duman Ovası',teaser:'Ova dumanla kaplı, düşman görünmüyor.',theme:'ash',ord:18,cols:30,rows:13,waves:17,gold:412,off:6,style:'mix',seed:205,
+  lines:['Duman yolu gizliyor. Kenardaki kırmızı oklara bak.'],
+  paths:[[[-0.6,6.6],[2.6,6.4],[4.6,5],[5.4,3],[7.2,1.8],[9.6,2],[11,3.6],[11.6,5.8],[11.2,8],[12.4,10],[14.8,10.8],[17.2,10.2],[18.6,8.4],[19.2,6.2],[20.4,4.2],[22.6,3.4],[24.8,4],[26.4,5.6],[27.6,6.6],[29,6.6]]],
+  holes:null,graves:[],houses:3},
+ {id:'kizil',hpk:1.5,name:'Kızıl Kale',teaser:'Ejderin muhafızları son kaleyi sardı.',theme:'ash',ord:19,cols:32,rows:14,waves:18,gold:428,off:6,style:'mix',seed:217,
+  lines:['Ejderin muhafızları kaleyi sardı. Bütün gücünü kullan.'],
+  paths:[[[-0.6,2.4],[3,2.6],[6,2],[9,2.8],[11.6,4.4],[13.6,6.4],[16,7.2],[18.6,7],[21,6.4],[23.6,6.8],[26,7.4],[28.6,7.2],[31,7.2]],[[-0.6,12],[3,11.6],[6,12],[9,11.2],[11.6,10],[13.8,8.4],[16,7.2],[18.6,7],[21,6.4],[23.6,6.8],[26,7.4],[28.6,7.2],[31,7.2]]],
+  holes:null,graves:[],houses:3}
 ];
 /* dalga tasarımı: g goblin, w kurt, o ork, s iskelet, t trol, b yarasa, m şaman, R/I/L boss. g6/.8 = 6 goblin, 0.8 sn arayla */
 const WV={
- koy:['g5','g8','g10/.8','w6','g8 w6','o2 g8','o3 g10 w6','b6','g12 o4 b6','t1 g10','o5 w10 b8 g10','t2 o5 g14/.6 w8'],
- gecit:['w8','g8 w6','w12/.38','b8 w6','o3 w10 t1','G2 g10','w16/.34 o2','m2 o5 w8','b12 G2 w8','t2 w12','o4 K2 m3 b8 G2','w20/.3 t1','o8 m3 w10 b8','G4 t2 w14 b10','I1 w16/.4 o6 G3 m3 t2'],
- kul:['g8','w8 b4','g8 o3','G2 s10','w14/.36 m2','t2 b10','G3 m3 s12','o8 A4 w8','b16/.4 H6','t2 K4 o2 g12','m4 G4 w10','s20/.45 H10','t3 b12 o6','G5 m4 s14','w20/.3 A6 b10','o10 H12 m4','t4 G4 b12','s22 o8 m4','G6 t3 H12 b14','D1 o8 G4 m5 t2 b12'],
- deg:['g8','w6 g6','g10 b4','o2 g10','w12/.4','m1 g12 o2','b8 w8','t1 o4 g10','o5 w10 b6','m2 o5 g12','t2 b10 w8','R1 o5 g12 m1'],
- buzgol:['w10','g8 w8','b8 w8','o3 w12','G2 w10','w18/.34','m2 K2 o2 w10 b6','t1 w14 G2','b14 w10','o6 m3 w12','G3 t2 w14','w22/.3 K3 b10','o8 m4 G3 w12 b8','I1 w18/.38 o6 G3 m3 t2'],
- kilise:['s10','s8 b6','H6 s8','m2 s12','s12 A2','t1 s12 H6','b12 o3 G2','H10/.6 s10','m3 K3 s12','t2 s14 b8','G3 o6 H8','s22/.45 m3','o8 H12 A5','t2 G3 s16 m4','H14 o8 b12 G3','L1 s18/.5 o6 H10 m4 t2'],
- lav:['g10','w10 b6','o4 g10','G2 s10','w16/.36 m2','t1 b10 g6','G3 m3 s12','o8 A4','b16/.4 H8','t2 K4 g14','m4 G4 w12','s20/.45 H10','t3 b14 o6','G5 m4 s14','w20/.3 A5 b10','o10 H12 m4 t2','t2 G4 b12 o6','I1 t2 G3 o6 m3 b10'],
- bataklik:['s8','s10 g6','b8 s8','H6 s6','m2 s12','t1 s12 H4','b12 o3 G2','s16 m3 H6','o5 A3 b6','H12/.6 s10','m4 o6 s10 G3','t2 s14 b8','b16/.4 H10','o6 K3 m4 s14 G2','s24/.4 t2 H8','m5 o8 A4 G4','t3 s18 o6 H10','L1 s20/.5 o6 H8 m4 t2']};
+ koy:['g4','g6','g8/.8','w4','g8 w4']};
 const GAP={D:2,g:.85,w:.5,o:1.4,s:.7,t:3,b:.55,m:1.6,G:2.2,H:.8,A:1.5,y:.3,K:1.4,R:2,I:2,L:2},TY={g:'goblin',w:'wolf',o:'orc',s:'skel',t:'troll',b:'bat',m:'shaman',G:'golem',H:'ghost',A:'spider',y:'brood',K:'shieldman',D:'drake',R:'reis',I:'buzdev',L:'lich'};
-function makeWave(w){const m=W.m,np=W.paths.length,q=[],spec=(WV[m.id]||[])[w-1];if(!spec)return swarmQ(makeWave0(w));let k=0;
+function makeWave(w){const m=W.m,np=W.paths.length,q=[],spec=(WV[m.id]||(WV[m.id]=genWaves(m)))[w-1];if(!spec)return swarmQ(makeWave0(w));let k=0;
  for(const grp of spec.split(' ')){const t=TY[grp[0]],[n,g]=grp.slice(1).split('/');const cnt=+n,gap=g?+g:GAP[grp[0]];for(let i=0;i<cnt;i++)q.push({t,gap,src:0,pi:(k++)%np})}
  for(const o of q)if(EN[o.t].boss||o.t==='troll')o.pi=Math.floor(Math.random()*np);
  if(holesFor(w)){q.forEach((o,i)=>{if(i%3===1&&!EN[o.t].boss&&o.t!=='troll'&&o.t!=='bat')o.src=1});for(let i=0;i<2+(w>>1);i++)q.push({t:'skel',gap:.7,src:1,pi:0})}
@@ -830,6 +862,31 @@ function makeWave0(w){const m=W.m,ew=w+m.off,q=[],np=W.paths.length;let k=0;cons
  for(const o of q)if(o.t==='troll')o.pi=Math.floor(Math.random()*np);
  if(holesFor(w)){q.forEach((o,i)=>{if(i%3===1&&o.t!=='troll')o.src=1});add('skel',2+(w>>1),.7,1)}
  return q}
+const MPOS=m=>(m.ord|0)-1;
+function autoHoles(m,paths){const P=MPOS(m);if(P<4)return[];const n=Math.min(3,1+((P-4)/5|0)),out=[],np=paths.length;for(let i=0;i<n;i++){const wv=Math.max(2,Math.round(m.waves*(.35+.5*i/Math.max(1,n))));out.push([i%np,[.42,.6,.74][i]+(np>1&&i%np?.08:0),wv])}return out}
+// dalga üretici: her harita bir önceki havuza bir düşman ekler
+const INTRO=[['g','w'],['o'],['b'],['t'],['m'],['G'],['K'],[],[],[],['s'],['H'],['A'],[],[],[],[],[],[],[]];
+const MBOSS={4:'R',9:'I',14:'L',19:'D'};
+const COST={g:1,w:1,o:3,s:1,t:9,b:1.1,m:4,G:7,H:1.4,A:6,K:5};
+const CAP={t:4,m:5,G:6,A:6,K:5};
+const THW={snow:{w:3},moor:{s:3,H:1.5},ash:{G:1.4,o:1.3},dusk:{g:1.5}};
+function genWaves(m){const P=MPOS(m),n=m.waves;let sd=m.seed*7919+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const pool=[];for(let i=0;i<=P;i++)pool.push(...INTRO[i]);const nw=INTRO[P].filter(x=>!(P===0&&x==='g'));const out=[];
+ const base=m.theme==='snow'?'w':m.theme==='moor'&&pool.includes('s')&&!nw.includes('s')?'s':'g';
+ const iw=nw.map((t,k)=>Math.max(3,Math.round(n*(.4+.25*k))));
+ const grp=(t,b,gap)=>{const c=Math.max(1,Math.min(CAP[t]||30,Math.round(b/COST[t])));return t+c+(gap?'/'+gap:'')};
+ for(let w=1;w<=n;w++){const B=4+.3*P+(w-1)*(2.6+.1*P),parts=[];
+  const k=iw.indexOf(w);
+  if(w===1)parts.push(grp(base,B));
+  else if(k>=0){const t=nw[k];parts.push(grp(t,B*.6));parts.push(grp(t===base?'g':base,B*.4))}
+  else if(w===n){if(MBOSS[P])parts.push(MBOSS[P]+'1');const opts=pool.filter(t=>t!=='y');const a=opts.includes('t')?'t':'o';parts.push(grp(a,B*(MBOSS[P]?.25:.35)));parts.push(grp(base,B*.3,.6));const c=opts[Math.floor(rnd()*opts.length)];if(c!==base&&c!==a)parts.push(grp(c,B*.25))}
+  else{const av=pool.filter(t=>iw.every((x,j)=>nw[j]!==t||w>x));
+   const wt=t=>(THW[m.theme]&&THW[m.theme][t]||1)*(nw.includes(t)?2:1);
+   const pick=ex=>{const c=av.filter(t=>!ex.includes(t));let tot=0;for(const t of c)tot+=wt(t);let r=rnd()*tot;for(const t of c){r-=wt(t);if(r<=0)return t}return c[0]};
+   if(w%4===0&&av.some(t=>'wb'.includes(t))){const f=av.includes('w')&&(!av.includes('b')||rnd()<.6)?'w':'b';parts.push(grp(f,B*.7,f==='w'?.38:.45));if(av.length>1)parts.push(grp(pick([f]),B*.3))}
+   else{const a=pick([]),b=av.length>1?pick([a]):null;parts.push(grp(a,b?B*.6:B));if(b)parts.push(grp(b,B*.4))}}
+  out.push(parts.join(' '))}
+ return out}
 const holesFor=w=>W?W.holes.filter(h=>w>=h.w).length:0;
 
 /* --- ses --- */
@@ -927,7 +984,7 @@ function buildWorld(m){if(WORLDS[m.id])return WORLDS[m.id];
  w.road=new Set();for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(roadDist(c+.5,r+.5)<1.15)w.road.add(key(c,r));
  w.gate=m.paths[0].at(-1)[1];
  w.spawns=w.paths.map(P=>posAt(P,0));
- w.holes=m.holes.map(([pi,f,wv])=>{const P=w.paths[pi],p=posAt(P,f*P.LEN);return{pi,d:f*P.LEN,u:p.u,v:p.v,w:wv}});
+ w.holes=(m.holes||autoHoles(m,w.paths)).map(([pi,f,wv])=>{const P=w.paths[pi],p=posAt(P,f*P.LEN);return{pi,d:f*P.LEN,u:p.u,v:p.v,w:wv}});
  const taken=new Set(w.road);for(let r=0;r<ROWS;r++){taken.add(key(COLS-1,r));taken.add(key(COLS-2,r))}
  for(const h of w.holes)taken.add(key(Math.floor(h.u),Math.floor(h.v)));
  for(const s of w.spawns)for(let r=-2;r<=2;r++)for(let c=0;c<2;c++)taken.add(key(c,Math.floor(s.v)+r));
@@ -1123,10 +1180,10 @@ const misTxt=o=>MPOOL.find(m=>m.k===o.k).t(o.n);
 function mis(k,inc=1){if(!prog)return;const D=misState();for(const o of D.list){if(o.k!==k||o.c>=o.n)continue;o.c=Math.min(o.n,o.c+inc);if(o.c>=o.n){saveProg();if(scr==='game'){toast('Görev tamam: '+misTxt(o),2200);sfx('unlock')}}}}
 const misReady=()=>misState().list.filter(o=>o.c>=o.n&&!o.cl).length;
 const NW=()=>S.endless?1e9:S.daily?S.daily.waves:W.m.waves;
-const BOSSOF={koy:'reis',gecit:'buzdev',bataklik:'lich',kul:'drake',deg:'reis',buzgol:'buzdev',kilise:'lich',lav:'drake'};
+const BOSSOF={koy:'reis',tarla:'reis',deg:'reis',kayin:'reis',kopru:'reis',gecit:'buzdev',yayla:'buzdev',buzgol:'buzdev',buzmag:'buzdev',kartal:'buzdev',bataklik:'lich',sisli:'lich',kilise:'lich',mezar:'lich',karakule:'lich',lav:'drake',obsidyen:'drake',duman:'drake',kizil:'drake',kul:'drake'};
 const REG={dusk:'Sınır boyu',snow:'Kuzey dağları',moor:'Bataklık',ash:'Kül Vadisi'};const MORD=()=>MAPS.map((m,i)=>i).sort((a,b)=>(MAPS[a].ord??a)-(MAPS[b].ord??b));
 const nextIdx=i=>{const o=MORD(),k=o.indexOf(i);return k>=0&&k<o.length-1?o[k+1]:-1};
-const POS=i=>MORD().indexOf(i);const mapOpen=i=>{const o=MORD(),k=o.indexOf(i);return k<=0||!!prog.done[MAPS[o[k-1]].id]};
+const POS=i=>MORD().indexOf(i);const mapOpen=i=>{const o=MORD(),k=o.indexOf(i);return k<=0||!!prog.done[MAPS[o[k-1]].id]||!!prog.done[MAPS[i].id]};
 function fresh(mi,hero,md){const dl=md&&md.daily||null,L=dl&&dl.lives?dl.lives:hero?10:20+3*U('lives')+2*rkP(6);return{map:mi,hero:hero?1:0,endless:md&&md.endless?1:0,daily:dl,wl:L,kills:0,built:0,t0:0,cont:0,maxL:L,gold:Math.round((MAPS[mi].gold+40*U('gold')+20*rkP(3))*(dl&&dl.gold||1)),lives:L,wave:0,towers:[],en:[],pr:[],fx:[],txt:[],bolts:[],wk:[],sol:[],rain:[],fire:[],queue:[],holes:W.holes.map(()=>0),spawnT:0,running:false,over:false,won:false,speed:1,paused:false,shake:0,abCd:0,aim:false,rfCd:0,aim2:false,said:{}}}
 function snapOf(){return{hero:S.hero,map:S.map,gold:S.gold,lives:S.lives,wave:S.wave,towers:S.towers.filter(t=>!t.temp).map(t=>({t:t.t,c:t.c,r:t.r,u:t.u,v:t.v,lv:t.lv,inv:t.inv,mode:t.mode,br:t.br||null}))}}
 function mkTower(t,c,r,lv=1,inv=TW[t].cost,mode='ilk',u,v){const o={t,c,r,u:u??c+.5,v:v??r+.5,lv,inv,mode,cd:0,kick:0,bp:1,job:null,trap:!!TW[t].trap};if(TW[t].bar){const b=W.barMap.get(key(c,r));Object.assign(o,{bar:1,ru:b.ru,rv:b.rv,rdu:b.du,rdv:b.dv,men:[]})}return o}
@@ -1633,12 +1690,13 @@ function showScr(id){for(const s of['menu','maps','shop','best'])$(s).classList.
 function toMenu(){scr='menu';closePop();sayQ=[];sayCur=null;$('say').classList.remove('on');$('ov').classList.remove('on');
  let mi=0;for(const i of MORD().reverse())if(mapOpen(i)){mi=i;break}load({map:mi});showScr('menu');
  const n=MAPS.filter(m=>prog.done[m.id]).length;{const x=prog.xp||0,ri=rankOf(x),nx=RANKS[ri+1];$('mprog').innerHTML=`<b>${RANKS[ri][1]}</b>${nx?` · ${nx[1]} rütbesine ${nx[0]-x} taç`:''}${n?` · ${n}/${MAPS.length} harita · ${Object.values(prog.done).reduce((a,b)=>a+b,0)} yıldız`:''}`}$('msnd').textContent=sndLabel();$('mcr').textContent=prog.crowns;$('mshop').classList.toggle('dot',prog.daily!==today());{const n=misReady(),D=misState();$('mmisn').textContent=D.list.filter(o=>o.c>=o.n).length+'/'+D.list.length;$('mmis').classList.toggle('dot',n>0);$('mdaily').classList.toggle('dot',dailyOpen()&&!dlyState().done)}ui(true)}
-function toMaps(){scr='maps';closePop();$('ov').classList.remove('on');showScr('maps');const box=$('cards');box.innerHTML='';const cur=W;
- MORD().forEach(i=>{const m=MAPS[i],open=mapOpen(i),st=prog.done[m.id]||0,wd=buildWorld(m);const el=document.createElement('button');el.className='card'+(open?'':' locked');el.disabled=!open;
+const THUMB=new Map();let thq=[];function thRun(){const f=thq.shift();if(!f)return;const cur=W;f();setWorld(cur);setTimeout(thRun,16)}
+function toMaps(){thq=[];scr='maps';closePop();$('ov').classList.remove('on');showScr('maps');const box=$('cards');box.innerHTML='';const cur=W;
+ MORD().forEach(i=>{const m=MAPS[i],open=mapOpen(i),st=prog.done[m.id]||0;const el=document.createElement('button');el.className='card'+(open?'':' locked')+(open&&!st?' next':'');el.disabled=!open;
   el.innerHTML=`<canvas></canvas>${prog.hero[m.id]?'<span class="hb">☠ Kahraman</span>':''}<span class="cn">${POS(i)+1}. bölüm · ${REG[m.theme]}</span><b>${m.name}</b><span class="ct">${m.teaser}</span><span class="cm">${m.waves} dalga<span class="cs">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span></span>${open?'':'<span class="lock">Önceki haritayı kurtar</span>'}`;
-  const c=el.querySelector('canvas'),sc=Math.min(1,200/wd.WW);c.width=Math.round(wd.WW*sc);c.height=Math.round((wd.NEARY-wd.FARY+60)*sc);const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(wd.bg,0,wd.FARY-40,wd.WW,wd.NEARY-wd.FARY+60,0,0,c.width,c.height);
+  const c=el.querySelector('canvas');const paint=()=>{let th=THUMB.get(m.id);if(!th){const wd=buildWorld(m),sc=Math.min(1,200/wd.WW);th=document.createElement('canvas');th.width=Math.round(wd.WW*sc);th.height=Math.round((wd.NEARY-wd.FARY+60)*sc);const g=th.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(wd.bg,0,wd.FARY-40,wd.WW,wd.NEARY-wd.FARY+60,0,0,th.width,th.height);THUMB.set(m.id,th)}c.width=th.width;c.height=th.height;c.getContext('2d').drawImage(th,0,0)};if(THUMB.has(m.id))paint();else{c.width=200;c.height=70;thq.push(paint)}
   el.onclick=()=>toStory(i);box.appendChild(el)});
- setWorld(cur)}
+ setWorld(cur);setTimeout(thRun,60);const nx=box.querySelector('.card.next');if(nx)requestAnimationFrame(()=>{box.scrollLeft=Math.max(0,nx.offsetLeft-box.clientWidth/2+nx.offsetWidth/2)})}
 function toStory(i){const m=MAPS[i];scr='story';showScr('story');drawFace('sfc');$('snum').textContent=(POS(i)+1)+'. bölüm · '+REG[m.theme]+' · '+m.waves+' dalga';$('sname').textContent=m.name;$('stext').textContent=m.teaser;
  const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&(UNL[k][1]>0||i>0)).map(k=>TW[k].full+(UNL[k][1]?` (${UNL[k][1]}. dalgada)`:''));
  $('snew').textContent=nw.length?'Bu seferde gelecek yeni ekipman: '+nw.join(', ')+'.':'';
@@ -1685,7 +1743,7 @@ $('tutx').onclick=()=>{if(BT)btEnd();else tutEnd();sfx('place')};
 function startMap(i,quick,hero,md){const tutOn=!prog.tut&&!prog.done.koy&&MAPS[i].id==='koy'&&!hero&&!(md&&(md.endless||md.daily));showScr('game');$('ov').classList.remove('on');load({map:i,hero,...(md||{})});scr='game';sayQ=[];sayCur=null;checkUnlocks(true);drawFace('cmdc');
  const sp=pj(0,W.spawns[0].v),gt=pj(COLS-1,W.gate);if(quick){cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam()}else{cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam();cam.tw=null;setTimeout(()=>{if(scr==='game')camTo(sp.x+VW*.22,sp.y,3.2)},900)}
  if(S.daily)say('Günün seferi: '+S.daily.mods.map(k=>DMODS.find(x=>x.k===k).n).join(', ')+'. '+S.daily.waves+' dalga dayan.');else if(S.endless)say('Sonsuz savunma. Her on dalgada bir boss gelir, dayanabildiğin kadar dayan.');else if(!tutOn&&W.m.lines[0])say(W.m.lines[0]);if(i>0&&prog.seen)sayQ=sayQ.filter(l=>!l.includes('kaydır'));
- const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&UNL[k][1]===0&&i>0);nw.forEach(k=>say(`Yeni: ${TW[k].full}. ${TAGS[k]||''}`));
+ const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&UNL[k][1]===0&&i>0);nw.filter(k=>k!=='barracks').forEach(k=>say(`Yeni: ${TW[k].full}. ${TAGS[k]||''}`));
  BT=null;if(tutOn)tutStart();else if(TUT){TUT=null;$('tut').classList.remove('on')}
  ui(true)}
 function pauseMenu(){if(scr!=='game'||S.over)return;S.paused=true;closePop();ui(true);
