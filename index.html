@@ -222,6 +222,8 @@ body:not(.ingame) .side{display:none!important}
 .pbr{font-size:13px!important;color:#d6c9e3!important;margin:0 0 6px!important;line-height:1.3}.pbr b{color:#ffcf6e}.pr+.pr{margin-top:6px}
 #say{max-width:min(360px,52vw)!important;font-size:14px!important;line-height:1.25}
 @media(max-height:340px){#menu .title{font-size:31px;line-height:.95}#menu #logo{display:none}#menu .mcol{gap:5px}#menu .mrow button{min-height:34px}#menu #mplay{min-height:40px}}#menu .mrow.m3 button{min-width:0;padding:0 4px!important;font-size:13px}#menu #mshop.dot::after{right:2px;top:2px;width:6px;height:6px}
+#tut{display:none;position:fixed;inset:0;pointer-events:none;z-index:4}#tut.on{display:block}#tutb{position:absolute;left:50%;top:max(52px,calc(env(safe-area-inset-top) + 48px));transform:translateX(-50%);width:max-content;max-width:min(440px,66%);background:#241b30;border:2px solid #f0c040;box-shadow:0 4px 0 rgba(0,0,0,.5);color:#f4ecd8;font:15px/1.3 system-ui,sans-serif;padding:7px 8px 7px 11px;display:flex;gap:10px;align-items:center;pointer-events:none;z-index:2}#tutb.low{top:auto;bottom:max(72px,calc(env(safe-area-inset-bottom) + 68px))}#tutx{pointer-events:auto;min-height:30px;font-size:13px;padding:0 6px;flex:none}#tutp{position:absolute;left:0;top:0;width:26px;height:30px;display:none;z-index:6;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}#tutp svg{display:block;animation:tb .6s ease-in-out infinite alternate}@keyframes tb{to{transform:translateY(-7px)}}
+html.rot,html.rot body{overflow:hidden;position:fixed;inset:0}html.rot .app{position:fixed;left:0;top:0;max-width:none;margin:0;transform-origin:0 0;padding-left:env(safe-area-inset-top)}
 .mpair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mcol{max-width:460px}.mrow .mpair button{min-width:0;padding:0 3px!important;white-space:nowrap;font-size:13.5px!important}@media(max-height:400px){.title{font-size:38px}#logo{height:30px}.mcol{gap:5px}.mrow{gap:6px}}
 </style>
 </head>
@@ -232,6 +234,7 @@ body:not(.ingame) .side{display:none!important}
 <div id="boss"><b></b><i><u></u></i></div><div id="toast"></div>
 <p id="next"></p>
 <div id="pop"></div>
+<div id="tut"><div id="tutp"><svg viewBox="0 0 13 15" width="26" height="30"><polygon points="3,0 10,0 10,7 13,7 6.5,15 0,7 3,7" fill="#1b1420"/><polygon points="4,1 9,1 9,8 11,8 6.5,13.4 2,8 4,8" fill="#ffd060"/><rect x="4" y="1" width="2" height="7" fill="#fff0a0"/></svg></div><div id="tutb"><span id="tutt"></span><button id="tutx">Atla</button></div></div>
 <div id="cmd"><div id="say" role="status"></div><div class="cmdrow"><button id="face" aria-label="Komutan Tuğrul"><canvas id="cmdc" width="26" height="26"></canvas></button><button id="abil" aria-label="Ok yağmuru"><svg viewBox="0 0 8 8"><path fill="#f4ecd8" d="M1 0h1v4H1zM4 1h1v4H4zM7 0h1v4H7z"/><path fill="#c8453a" d="M0 4h3v1H0zM3 5h3v1H3zM6 4h2v1H6z"/><path fill="#e8b03a" d="M1 5h1v1H1zM4 6h1v1H4zM7 5h1v1H7z"/></svg><span id="abt">Ok yağmuru</span></button><button id="abil2" class="abx" aria-label="Takviye"><svg viewBox="0 0 8 8"><path fill="#d4dcec" d="M5 0h1v1h1v1H6v3H5V2H4V1h1z"/><path fill="#c88a22" d="M3 4h4v1H3z"/><path fill="#6e4626" d="M4 5h2v2H4z"/><path fill="#3a5aa8" d="M0 2h3v3H2v1H1V5H0z"/><path fill="#f0c040" d="M1 3h1v1H1z"/></svg><span id="abt2">Takviye</span></button></div></div>
 <div class="side">
 <div id="hud">
@@ -1176,8 +1179,8 @@ function updBarracks(t,dt){const st=solSt(t);if(t.temp!=null){st.n=3;t.temp-=dt;
 /* --- oyun mantığı --- */
 function place(e){const P=W.paths[e.pi],p=posAt(P,e.d),l=e.lane*Math.min(1,(P.LEN-e.d)/1.6,e.d<1?e.d:1);e.u=p.u-p.dv*l;e.v=p.v+p.du*l;if(Math.abs(p.du)>.15)e.face=p.du>0?1:-1}
 function spawn(t,src,pi){const d=EN[t],m=hpMul(S.wave+W.m.off)*diffMul();const open=S.holes.map((h,i)=>h>=1?i:-1).filter(i=>i>=0);
- const hole=src&&open.length?W.holes[open[Math.floor(Math.random()*open.length)]]:null;
- const e={t,pi:hole?hole.pi:Math.min(pi||0,W.paths.length-1),hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:hole?hole.d:0,lane:t==='troll'||d.boss?0:(Math.random()-.5)*.9,fly:!!d.fly,boss:!!d.boss,abT:3+Math.random()*2,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:hole?0:1};
+ const hi=src&&open.length?open[Math.floor(Math.random()*open.length)]:-1,hole=hi>=0?W.holes[hi]:null;
+ const e={t,pi:hole?hole.pi:Math.min(pi||0,W.paths.length-1),hp:d.hp*m,max:d.hp*m,spd:d.spd*(S.daily&&S.daily.spd||1),armor:(d.armor||0)+(S.daily&&S.daily.arm||0),d:hole?hole.d:0,lane:t==='troll'||d.boss?0:(Math.random()-.5)*.9,fly:!!d.fly,boss:!!d.boss,abT:3+Math.random()*2,u:0,v:0,face:1,slowT:0,slowK:0,hit:0,ph:Math.random()*6,dead:false,rise:hole?0:1,hole:hi};
  if(hole){e.lane*=.3;burst(hole.u,hole.v,1,'#6e4a2a',6);sfx('rise')}place(e);S.en.push(e);
  if(t==='troll'&&!S.said.troll){S.said.troll=1;say('Trol geliyor! Mancınıkları ve balistaları ona çevir.',1)}
  if(t==='bat'&&!S.said.bat){S.said.bat=1;say('Yarasalar! Uçanları askerler tutamaz, mancınık da vuramaz. Okçu ve büyücüye güven.',1)}
@@ -1220,7 +1223,7 @@ function rainAt(u,v){S.aim=false;mis('rain');S.abCd=abcd();sfx('rain');for(let i
  if(!S.said.rain){S.said.rain=1;say('Okçular, ateş! Yağmur yeniden hazır olunca haber veririm.')}ui(true)}
 
 function update(dt){time+=dt;
- for(let i=0;i<S.holes.length;i++){const h=S.holes[i];if(h>0&&h<1){S.holes[i]=Math.min(1,h+dt/1.6);S.shake=Math.max(S.shake,.25);if(Math.random()<.3){const o=W.holes[i];burst(o.u,o.v,1,'#6e4a2a',1)}}}
+ if(S.holeT>0)S.holeT-=dt;for(let i=0;i<S.holes.length;i++){const h=S.holes[i];if(h>0&&h<1){S.holes[i]=Math.min(1,h+dt/1.6);S.shake=Math.max(S.shake,.25);if(Math.random()<.3){const o=W.holes[i];burst(o.u,o.v,1,'#6e4a2a',1)}}}
  if(S.running){S.spawnT-=dt;if(S.spawnT<=0&&S.queue.length){const s=S.queue.shift();spawn(s.t,s.src,s.pi);S.spawnT=s.gap}}
  for(const e of S.en){if(e.dead)continue;e.slowT-=dt;e.hit-=dt;if(e.stunT>0)e.stunT-=dt;if(e.brnT>0){e.brnT-=dt;e.hp-=e.brnD*dt;if(Math.random()<dt*10)S.fx.push({u:e.u+(Math.random()-.5)*.3,v:e.v,h:6+Math.random()*8,vu:0,vv:0,vh:20,life:.4,max:.4,col:Math.random()<.5?'#ff7a1a':'#ffd060',float:1});if(e.hp<=0){kill(e);continue}}if(e.rise<1){e.rise=Math.min(1,e.rise+dt/.7);continue}
   special(e,dt);if(e.dead)continue;
@@ -1262,7 +1265,7 @@ function startWave(){if(scr!=='game'||S.over||S.wave>=NW())return;if(S.running&&
  if(S.running){const b=earlyBonus();S.gold+=b;S.txt.push({u:COLS-2,v:W.gate,h:20,s:'+'+b,life:1.2});toast('Erken çağrı · +'+b+' altın',1600);mis('early')}else{safe=snapOf();S.wl=S.lives}
  S.wave++;S.queue=S.queue.concat(makeWave(S.wave));S.spawnT=0;S.running=true;sfx('wave');
  let opened=false;for(let i=0;i<holesFor(S.wave);i++)if(!S.holes[i]){S.holes[i]=.001;opened=true}
- if(opened){S.spawnT=1.8;toast('Yer yarılıyor!',2000);sfx('quake');if(!S.said.crack){S.said.crack=1;say('Toprak yarıldı! Çukurlardan çıkanlara dikkat.',1)}}else toast(S.wave+'. dalga geliyor',1500);ui(true)}
+ if(opened){const nh=W.holes[S.holes.findIndex(h=>h===.001)]||W.holes[0];S.spawnT=S.said.crack?2.6:3.4;S.holeT=6;toast('Yer yarılıyor!',2000);sfx('quake');if(nh){const q=pj(nh.u,nh.v);camTo(q.x,q.y,.9)}if(!S.said.crack){S.said.crack=1;say('Toprak burada yarıldı! Düşmanların bir kısmı bu çukurdan çıkacak. Yakınına kule dik.',1)}}else toast(S.wave+'. dalga geliyor',1500);ui(true)}
 
 function end(win){S.over=true;S.won=win;closePop();
  if(!win&&!S.cont){S.running=!!(S.queue.length||S.en.length);sfx('lose');$('ovb').innerHTML=`<h2>Kapı yıkılmak üzere!</h2><p>Komutan son bir hamle istiyor. Kısa bir reklam izlersen kale <b>3 canla</b> savaşa devam eder.</p><div class="obtn col"><button class="go" id="ocont"><span class="adic">▶</span> Reklam izle, 3 canla devam et</button><button id="ogive">Vazgeç</button></div>`;
@@ -1292,6 +1295,14 @@ function end(win){S.over=true;S.won=win;closePop();
  $('omaps').onclick=()=>{$('ov').classList.remove('on');toMaps()}}
 
 /* çukurlar: önce çatlak, sonra kara delik */
+let HIND=[];
+function drawHoleInd(){HIND=[];if(scr!=='game'||!S||!S.holes)return;const m=20;
+ for(let i=0;i<S.holes.length;i++){if(!S.holes[i])continue;const o=W.holes[i],p=pj(o.u,o.v),sx=p.x-cam.x,sy=p.y-cam.y;if(sx>-4&&sx<VW+4&&sy>-4&&sy<VH+4)continue;
+  const busy=S.holeT>0||S.en.some(e=>!e.dead&&e.hole===i)||S.queue.some(q=>q.src);if(!busy)continue;
+  const cx=VW/2,cy=VH/2,dx=sx-cx,dy=sy-cy,k=Math.min((VW/2-m)/Math.max(1e-3,Math.abs(dx)),(VH/2-m-14)/Math.max(1e-3,Math.abs(dy))),ax=cam.x+cx+dx*k,ay=cam.y+cy+dy*k,a=Math.atan2(dy,dx);
+  HIND.push({x:ax,y:ay,tx:p.x,ty:p.y});const bl=.65+.35*Math.sin(time*7);
+  ctx.save();ctx.translate(R(ax),R(ay));ctx.fillStyle='#1b1420';ctx.fillRect(-8,-8,16,16);ctx.fillStyle=`rgba(190,80,240,${bl})`;ctx.fillRect(-7,-7,14,14);ctx.fillStyle='#fff0ff';ctx.fillRect(-1,-5,3,7);ctx.fillRect(-1,4,3,2);
+  ctx.rotate(a);ctx.fillStyle='#1b1420';ctx.beginPath();ctx.moveTo(17,0);ctx.lineTo(8,-8);ctx.lineTo(8,8);ctx.fill();ctx.fillStyle='#c070ff';ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(9,-6);ctx.lineTo(9,6);ctx.fill();ctx.restore();light(ax,ay,10,'190,80,240',.4*bl)}}
 function drawHole(i){const h=S.holes[i];if(!h)return;const o=W.holes[i],p=pj(o.u,o.v),k=Math.min(1,h*2),m=Math.max(0,h*2-1),sc=p.s;
  for(let j=0;j<7;j++){const a=j/7*Math.PI*2+hash(i,j)*.6,len=(5+hash(j,i)*5)*k*sc;let x=p.x,y=p.y;for(let s=1;s<=3;s++){const nx=p.x+Math.cos(a+(hash(i*9+j,s)-.5)*.8)*len*s/3,ny=p.y+Math.sin(a)*len*.5*s/3;pline(x,y,nx,ny,'#3a2414');x=nx;y=ny}}
  if(m>0){const rx=Math.max(1,R(6*m*sc)),ry=Math.max(1,R(3*m*sc));pell(p.x,p.y+1,rx+1,ry+1,'#5a3a20');pell(p.x,p.y,rx+1,ry,'#7a5232');pell(p.x,p.y+1,rx,ry,'#140c10');if(h>=1&&Math.sin(time*3+i*2)>.6)px(p.x+(Math.sin(time*5)*rx*.5),p.y+1,'#8a2a8a')}}
@@ -1431,6 +1442,7 @@ function draw(){const ad=Math.min(.05,Math.max(0,time-lastT));lastT=time;lights=
  for(const fb of S.fire){fb.t+=ad;const k=Math.min(1,fb.t/.5);for(let i=0;i<8;i++){const q=Math.max(0,k-i*.04),u=fb.su+(fb.tu-fb.su)*q,v=fb.sv+(fb.tv-fb.sv)*q,p=pj(u,v),y=p.y-12*(1-q)-2;ctx.fillStyle=i%2?'#ff7a1a':'#ffd060';ctx.fillRect(R(p.x)-1,R(y)-1,3,3);light(p.x,y,8,'255,130,40',.5)}}S.fire=S.fire.filter(f=>f.t<.7);
  for(const f of S.fx)if(!f.ring&&!f.corpse){const p=pj(f.u,f.v);px(p.x,p.y-f.h,f.col);if(f.float)light(p.x,p.y-f.h,4,'200,110,255',.4*f.life/f.max)}
  for(const x of S.txt){const p=pj(x.u,x.v);ptext(x.s,p.x,p.y-x.h,x.col||'#ffd060')}
+ drawHoleInd();
  const sx=S.shake>0?R((Math.random()-.5)*4*S.shake*2)*N:0,sy=S.shake>0?R((Math.random()-.5)*4*S.shake*2)*N:0;
  if(G3.on){post3d(sx,sy);P3=false}else post(sx,sy)}
 
@@ -1551,16 +1563,17 @@ const keys=new Set();
 
 /* --- dokunma: kaydırma ve seçim --- */
 let drag=null;
-cv.addEventListener('pointerdown',e=>{ensureAudio();if(scr!=='game')return;try{cv.setPointerCapture(e.pointerId)}catch(_){}drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,lt:performance.now(),moved:false};cam.vx=cam.vy=0;cam.tw=null});
-cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>9){drag.moved=true;if(popKind&&!S.aim)closePop()}
+cv.addEventListener('pointerdown',e=>{ensureAudio();if(scr!=='game')return;try{cv.setPointerCapture(e.pointerId)}catch(_){}drag={id:e.pointerId,x:ex(e),y:ey(e),sx:ex(e),sy:ey(e),lt:performance.now(),moved:false};cam.vx=cam.vy=0;cam.tw=null});
+cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=ex(e)-drag.x,dy=ey(e)-drag.y;
+ if(!drag.moved&&Math.hypot(ex(e)-drag.sx,ey(e)-drag.sy)>9){drag.moved=true;if(popKind&&!S.aim)closePop()}
  if(drag.moved){cam.x-=dx/K;cam.y-=dy/K;const now=performance.now(),dt=Math.max(.008,(now-drag.lt)/1000);cam.vx=-dx/K/dt*.7+cam.vx*.3;cam.vy=-dy/K/dt*.7+cam.vy*.3;drag.lt=now;clampCam();if(!prog.seen){prog.seen=1;saveProg()}}
- drag.x=e.clientX;drag.y=e.clientY});
-cv.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.moved)tap(e.clientX,e.clientY);else if(performance.now()-d.lt>90){cam.vx=cam.vy=0}});
+ drag.x=ex(e);drag.y=ey(e)});
+cv.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.moved)tap(ex(e),ey(e));else if(performance.now()-d.lt>90){cam.vx=cam.vy=0}});
 cv.addEventListener('pointercancel',()=>{drag=null});
 cv.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 function tap(cx,cy){const o=P3;P3=true;try{return tap0(cx,cy)}finally{P3=o}}
-function tap0(cx,cy){if(S.over||S.paused)return;const r=cv.getBoundingClientRect(),x=cam.x+(cx-r.left)/K,y=cam.y+(cy-r.top)/K;
+function tap0(cx,cy){if(S.over||S.paused)return;const r=RR(cv),x=cam.x+(cx-r.left)/K,y=cam.y+(cy-r.top)/K;
+ for(const h of HIND)if(Math.hypot(h.x-x,h.y-y)<14){camTo(h.tx,h.ty,.6);sfx('place');return}
  if(S.aim2){const w=unpj(x,y);if(!w||!reinfAt(w.u,w.v)){if(!w){S.aim2=false;ui(true)}}return}
  if(S.aim){const w=unpj(x,y);if(w&&w.u>=0&&w.u<=COLS&&w.v>=0&&w.v<=ROWS)rainAt(w.u,w.v);else{S.aim=false;ui(true)}return}
  let hitT=null,bd=1e9;for(const t of S.towers){if(t.temp)continue;const p=pj(t.u,t.v);if(t.trap){const d=Math.hypot(x-p.x,(y-p.y)*2);if(d<7&&d<bd){bd=d;hitT=t}continue}const h=towH(t);if(Math.abs(x-p.x)<8&&y<p.y+3&&y>p.y-h){const d=Math.abs(x-p.x)+Math.abs(y-(p.y-h/2))*.3;if(d<bd){bd=d;hitT=t}}}
@@ -1624,10 +1637,31 @@ function toStory(i){const m=MAPS[i];scr='story';showScr('story');drawFace('sfc')
  const MD={normal:['Normal',`${m.waves} dalga. Yıldız ve taç kazan.`],hero:['☠ Kahraman','Düşmanlar %45 daha güçlü, kale 10 canla başlar. İlk zaferde 45 taç.'],endless:['∞ Sonsuz',`Dalgalar bitmez, her 10 dalgada boss gelir. ${eb?'En iyi: '+eb+'. dalga.':'Henüz rekor yok.'}`]};
  const upd=()=>{box.innerHTML='';for(const k of['normal','hero','endless']){const b=document.createElement('button');b.textContent=MD[k][0];b.className=md===k?'on':'';b.disabled=k!=='normal'&&!can;b.onclick=()=>{md=k;upd()};box.appendChild(b)}$('smd').textContent=can||md!=='normal'?MD[md][1]:'Haritayı kurtarınca kahraman ve sonsuz mod açılır.'};upd();
  $('sgo').onclick=()=>startMap(i,false,md==='hero',{endless:md==='endless'})}
-function startMap(i,quick,hero,md){showScr('game');$('ov').classList.remove('on');load({map:i,hero,...(md||{})});scr='game';sayQ=[];sayCur=null;checkUnlocks(true);drawFace('cmdc');
+let TUT=null;
+function tutStart(){TUT={st:'slot',t:0,slot:null};tutTick(0)}
+function tutEnd(){TUT=null;$('tut').classList.remove('on');prog.tut=1;saveProg()}
+function tutSlot(){let best=null,bs=1e9;for(const[c,r]of W.slots){if(!canBuild(c,r))continue;const p=pj(c+.5,r+.5),sx=p.x-cam.x,sy=p.y-cam.y;if(sx<30||sx>VW-40||sy<45||sy>VH-50)continue;const sc=roadDist(c+.5,r+.5)+Math.hypot(sx-VW*.5,sy-VH*.5)/70;if(sc<bs){bs=sc;best=[c,r]}}TUT.slot=best}
+function tutTick(dt){const T=$('tut');if(!TUT){return}const show=scr==='game'&&S&&!S.over&&!S.paused&&!$('ov').classList.contains('on');T.classList.toggle('on',show);if(!show)return;
+ const popOn=pop.classList.contains('on'),rc=RR(cv),W2S=(x,y)=>({x:rc.left+(x-cam.x)*K,y:rc.top+(y-cam.y)*K}),top=el=>{if(!el)return null;const r=RR(el);return r.width?{x:r.left+r.width/2,y:r.top+3}:null};
+ const nT=S.towers.filter(t=>!t.trap).length;let tg=null,msg='';TUT.t+=dt;
+ if(['slot','slot2','start'].includes(TUT.st)&&S.running){TUT.st='wave';TUT.t=0}
+ if(TUT.st==='slot'&&nT>=1){TUT.st='slot2';TUT.slot=null}
+ if(TUT.st==='slot2'&&nT>=2&&!popOn)TUT.st='start';
+ if(TUT.st==='wave'&&!S.running&&S.wave>=1){TUT.st='up';TUT.t=0}
+ if(TUT.st==='up'&&(S.running||S.towers.some(t=>!t.trap&&(t.lv>=2||t.job&&t.job.kind==='up')))){TUT.st='done';TUT.t=0}
+ const st=TUT.st;
+ if(st==='slot'||st==='slot2'){if(popOn&&popKind==='build'){tg=top(pop.querySelector('[data-b="arrow"]'));msg='Okçu kulesini seç. 50 altın tutar, köylüler gelip kurar.'}else{if(!TUT.slot||!canBuild(TUT.slot[0],TUT.slot[1]))tutSlot();if(TUT.slot){const p=pj(TUT.slot[0]+.5,TUT.slot[1]+.5);tg=W2S(p.x,p.y-2)}msg=st==='slot'?'Düşmanlar bu yoldan kaleye yürüyecek. Yolun yanındaki parlayan taş yere dokun.':'Güzel, köylüler kuleyi kuruyor. Yolun yanına bir kule daha dik.'}}
+ else if(st==='start'){tg=top($('start'));msg='Hazırsın. Dalgayı başlatmak için bu düğmeye bas.'}
+ else if(st==='wave'){msg='Düşmanlar yolu izleyip kaleye yürür, kuleler kendiliğinden ateş eder. Kaleye varan her düşman bir can götürür.'}
+ else if(st==='up'){const t=S.towers.find(t=>!t.trap&&!t.job&&t.lv<MAXLV);if(popOn&&popKind==='tower'){tg=top($('pu'));msg='Yükselt\'e bas. Yükselen kule daha sert ve daha uzağa vurur.'}else if(t){const p=pj(t.u,t.v);tg=W2S(p.x,p.y-24);msg='Dalga bitti, altın kazandın. Şimdi kulelerinden birine dokun.'}}
+ else if(st==='done'){msg='Tamamdır! Altın biriktikçe yeni kule dik ve yükselt. Takılırsan sol alttaki komutana dokun, ipucu verir.';if(TUT.t>6){tutEnd();return}}
+ if($('tutt').textContent!==msg)$('tutt').textContent=msg;{let low=false;if(popOn){const pr=RR(pop),ar=RR(document.querySelector('.app'));low=pr.top+pr.height/2<ar.top+ar.height*.55}$('tutb').classList.toggle('low',low)}const P=$('tutp');if(tg){P.style.display='block';P.style.transform=`translate(${Math.round(tg.x-13)}px,${Math.round(tg.y-30)}px)`}else P.style.display='none'}
+$('tutx').onclick=()=>{tutEnd();sfx('place')};
+function startMap(i,quick,hero,md){const tutOn=!prog.tut&&!prog.done.koy&&MAPS[i].id==='koy'&&!hero&&!(md&&(md.endless||md.daily));if(tutOn)quick=true;showScr('game');$('ov').classList.remove('on');load({map:i,hero,...(md||{})});scr='game';sayQ=[];sayCur=null;checkUnlocks(true);drawFace('cmdc');
  const sp=pj(0,W.spawns[0].v),gt=pj(COLS-1,W.gate);if(quick){cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam()}else{cam.x=sp.x-VW*.3;cam.y=sp.y-VH/2;clampCam();cam.tw=null;setTimeout(()=>{if(scr==='game')camTo(gt.x-VW*.15,gt.y,3.2)},900)}
- if(S.daily)say('Günün seferi: '+S.daily.mods.map(k=>DMODS.find(x=>x.k===k).n).join(', ')+'. '+S.daily.waves+' dalga dayan.');else if(S.endless)say('Sonsuz savunma. Her on dalgada bir boss gelir, dayanabildiğin kadar dayan.');else W.m.lines.forEach(l=>say(l));if(i>0&&prog.seen)sayQ=sayQ.filter(l=>!l.includes('kaydır'));
+ if(S.daily)say('Günün seferi: '+S.daily.mods.map(k=>DMODS.find(x=>x.k===k).n).join(', ')+'. '+S.daily.waves+' dalga dayan.');else if(S.endless)say('Sonsuz savunma. Her on dalgada bir boss gelir, dayanabildiğin kadar dayan.');else if(!tutOn)W.m.lines.forEach(l=>say(l));if(i>0&&prog.seen)sayQ=sayQ.filter(l=>!l.includes('kaydır'));
  const nw=Object.keys(UNL).filter(k=>UNL[k][0]===i&&UNL[k][1]===0&&i>0);nw.forEach(k=>say(`Yeni ekipman: ${TW[k].full}. ${TW[k].d}`));
+ if(tutOn)tutStart();else if(TUT){TUT=null;$('tut').classList.remove('on')}
  ui(true)}
 function pauseMenu(){if(scr!=='game'||S.over)return;S.paused=true;closePop();ui(true);
  $('ovb').innerHTML=`<h2>Duraklatıldı</h2><p>${W.m.name}${S.endless?' · Sonsuz':S.daily?' · Günün seferi':S.hero?' · Kahraman':''} · ${S.wave}${S.endless?'':'/'+NW()}. dalga</p><div class="obtn g2"><button class="go" id="ores">Devam et</button><button id="orst">Yeniden başlat</button><button id="osnd">${sndLabel()}</button>${G3.on?`<button id="ofx">${G3.fxL()}</button>`:''}<button id="omaps2">Haritalar</button><button id="ohome">Ana menü</button></div>`;$('ov').classList.add('on');
@@ -1668,9 +1702,13 @@ function openDaily(){const op=dailyOpen(),D=dlyState(),Dd=dailyOf(today()),m=MAP
  const st=D.last===yday()||D.last===today()?D.streak||0:0;
  $('dinfo').textContent=D.done?`Bugünün seferini tamamladın. Seri: ${st} gün. Yarın yeni sefer gelir; istersen yine oynayabilirsin.`:`Ödül: ${15+5*Math.min(5,st)} taç.${st?' Seri: '+st+' gün, kaçırma.':' Her gün oynarsan seri bonusu büyür.'}`;
  $('dgo').textContent=D.done?'Yine oyna':'Başla';$('dgo').onclick=()=>{$('dly').classList.remove('on');startMap(Dd.map,false,false,{daily:Dd})}}
-let rotOK=false;
-function checkRot(){const p=innerHeight>innerWidth&&innerWidth<760;$('rot').classList.toggle('on',p&&!rotOK)}
-$('anyway').onclick=()=>{rotOK=true;checkRot()};addEventListener('resize',checkRot);checkRot();
+let ROT=false;
+function checkRot(){const app=document.querySelector('.app'),w=innerWidth,h=innerHeight,p=h>w&&w<760&&matchMedia('(pointer:coarse)').matches;$('rot').classList.remove('on');
+ if(p!==ROT||p){ROT=p;document.documentElement.classList.toggle('rot',p);if(p){app.style.width=h+'px';app.style.height=w+'px';app.style.transform=`translate(${w}px,0) rotate(90deg)`}else{app.style.width=app.style.height=app.style.transform=''}if(typeof fit==='function'&&W)fit()}}
+const ex=e=>ROT?e.clientY:e.clientX,ey=e=>ROT?innerWidth-e.clientX:e.clientY;
+function RR(el){const r=el.getBoundingClientRect();if(!ROT)return r;return{left:r.top,top:innerWidth-r.right,width:r.height,height:r.width,right:r.bottom,bottom:innerWidth-r.left}}
+function toView(x,y){return ROT?[innerWidth-y,x]:[x,y]}
+$('anyway').onclick=()=>{$('rot').classList.remove('on')};addEventListener('resize',checkRot);addEventListener('orientationchange',()=>setTimeout(checkRot,250));checkRot();
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(e.key)){keys.add(e.key);if(e.key.startsWith('Arrow'))e.preventDefault()}
  if(scr!=='game')return;
  if(e.code==='Space'){e.preventDefault();ensureAudio();startWave()}
@@ -1687,13 +1725,13 @@ let prev=performance.now(),acc=0;
 function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
  const live=scr==='game'&&!S.paused&&!S.over&&!$('ov').classList.contains('on');
  if(live){for(let i=0;i<S.speed;i++)update(dt)}else time+=dt;
- camTick(dt);if(scr==='game')sayTick(dt);
+ camTick(dt);if(scr==='game')sayTick(dt);tutTick(dt);
  draw();acc+=dt;if(acc>.1){acc=0;ui()}requestAnimationFrame(loop)}
 
 function start(d){if(d&&d.towers&&d.map!=null&&MAPS[d.map]&&mapOpen(d.map)){showScr('game');load(d);scr='game';checkUnlocks(true);drawFace('cmdc');const gt=pj(COLS-1,W.gate);fit();cam.x=gt.x-VW*.6;cam.y=gt.y-VH/2;clampCam()}else{fit();toMenu()}
  const lg=$('logo');{const ims=[TSP.arrow[2],compose('storm'),TSP.cannon[1]],hh=Math.max(...ims.map(i=>i.height));lg.width=ims.reduce((w,i)=>w+i.width,0)+4;lg.height=hh;const g=lg.getContext('2d');let x=0;for(const i of ims){g.drawImage(i,x,hh-i.height);x+=i.width+2}}
  fit();ui(true);requestAnimationFrame(loop)}
-window.__td={toScreen:(x,y)=>{const r=cv.getBoundingClientRect();return[r.left+(x-cam.x)*K,r.top+(y-cam.y)*K]},get S(){return S},get W(){return W},get cam(){return cam},get WX(){return WX},pj,canBuild,startWave,startMap,toMaps,toMenu,MAPS,prog,update,mkTower,upCost,TW,canBar,makeWave,SYN,sfx,ensureAudio,SPR:{TSP,ESP,SOL,TREES,SP},spawn0};
+window.__td={toScreen:(x,y)=>{const r=RR(cv);return toView(r.left+(x-cam.x)*K,r.top+(y-cam.y)*K)},get ROT(){return ROT},get S(){return S},get W(){return W},get cam(){return cam},get WX(){return WX},pj,canBuild,startWave,startMap,toMaps,toMenu,MAPS,prog,update,mkTower,upCost,TW,canBar,makeWave,SYN,sfx,ensureAudio,SPR:{TSP,ESP,SOL,TREES,SP},spawn0};
 window.claude?.hot?.snapshot?.(()=>scr==='game'&&S&&!S.over?(S.running?safe:snapOf()):{});
 /* ===== 3D katman (deneme): zemin, kale, ağaçlar, kuleler ve birimler Three.js ile; efektler ve yazılar 2D katmanda ===== */
 {
@@ -1951,7 +1989,7 @@ if(window.THREE)boot3();else{addEventListener('three-ready',boot3,{once:true});s
 <script type="module">import * as THREE from 'three';window.THREE=THREE;dispatchEvent(new Event('three-ready'))</script>
 <div id="a2hs" style="display:none;position:fixed;z-index:60;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(460px,92vw);background:#241b30;border:2px solid #8a6a3e;color:#f4ecd8;font:14px/1.35 system-ui,sans-serif;padding:10px 38px 10px 12px;box-shadow:0 6px 0 rgba(0,0,0,.45)"><b style="color:#ffd27a">Uygulama gibi kur:</b> Safari'de alttaki Paylaş düğmesine dokun, sonra <b>Ana Ekrana Ekle</b>'yi seç. Oyun tam ekran açılır, internetsiz de çalışır.<button id="a2hsx" aria-label="Kapat" style="position:absolute;right:4px;top:4px;width:30px;height:30px;min-height:0;padding:0;border:0;background:none!important;color:#cbbfda;font-size:18px">✕</button></div>
 <script>(function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;var k='km-a2hs';
-if(ios&&!sa&&!localStorage.getItem(k)){var d=document.getElementById('a2hs');d.style.display='block';document.getElementById('a2hsx').onclick=function(){d.style.display='none';try{localStorage.setItem(k,'1')}catch(e){}}}
+if(ios&&!sa&&!localStorage.getItem(k)){var d=document.getElementById('a2hs');var ap=document.querySelector('.app');if(ap)ap.appendChild(d);d.style.position='absolute';d.style.display='block';document.getElementById('a2hsx').onclick=function(){d.style.display='none';try{localStorage.setItem(k,'1')}catch(e){}}}
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})})})()</script>
 </body>
 </html>
